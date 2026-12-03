@@ -1,0 +1,65 @@
+/* Gaya sementara dan netral. Ganti token di :root setelah objek PRM/AUM dipilih. */
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #16241d;
+  --muted: #566860;
+  --line: #d6ddd9;
+  --accent: #0f6b4a;
+  --accent-ink: #ffffff;
+  --danger: #b3261e;
+  --lebar: 64rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; padding-block: 2rem; }
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 1rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.container { width: 100%; max-width: var(--lebar); margin-inline: auto; padding-inline: 1rem; }
+
+/* Header dan menu */
+.header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.header-isi { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding-block: .75rem; }
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.menu-tombol { display: none; }
+.menu { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.menu a { color: var(--muted); text-decoration: none; padding-block: .25rem; border-bottom: 2px solid transparent; }
+.menu a:hover { color: var(--ink); }
+.menu a.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+@media (max-width: 40rem) {
+  .menu-tombol { display: inline-block; }
+  .menu { display: none; flex-direction: column; width: 100%; gap: .25rem; }
+  .menu.terbuka { display: flex; }
+  .menu a { padding: .5rem 0; }
+}
+
+/* Footer */
+.footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: 1.5rem; color: var(--muted); }
+.footer p { margin: 0 0 .75rem; }
+.kecil { font-size: .85rem; }
+
+/* Form dan tombol */
+button, .tombol {
+  font: inherit; cursor: pointer; padding: .5rem 1rem; border-radius: .375rem;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+}
+button:disabled { opacity: .6; cursor: progress; }
+.menu-tombol { background: transparent; color: var(--ink); border-color: var(--line); }
+.form { display: grid; gap: 1rem; max-width: 24rem; }
+.form label { display: grid; gap: .25rem; font-weight: 600; }
+.form input, .form textarea { font: inherit; padding: .5rem; border: 1px solid var(--line); border-radius: .375rem; background: var(--surface); color: inherit; }
+.form .galat-field { color: var(--danger); font-weight: 400; font-size: .9rem; }
+
+/* Status */
+.status { margin: 1rem 0; }
+.galat { color: var(--danger); }
+.catatan { color: var(--muted); border-left: 3px solid var(--line); padding-left: .75rem; }
