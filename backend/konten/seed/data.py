@@ -217,6 +217,6 @@ AGENDA = [
 
 TAUTAN = [
     {"nama": "PP Muhammadiyah", "url": "https://muhammadiyah.or.id", "urutan": 1},
-    {"nama": "Email Sekolah", "url": "smp_muh3skl@yahoo.co.id", "urutan": 2},
+    {"nama": "Email Sekolah", "url": "https://smp_muh3skl@yahoo.co.id", "urutan": 2},
     {"nama": "Instagram SMP Muhammadiyah 3 Sukolilo (@smpmuhammadiyah3sukolilo)", "url": "https://www.instagram.com/smpmuhammadiyah3sukolilo/", "urutan": 3},
 ]
