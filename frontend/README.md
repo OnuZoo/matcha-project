@@ -1,23 +1,16 @@
-# Frontend (Vite + React)
+# React + Vite
 
-Butuh Node.js LTS (>= 22).
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-```bash
-cd frontend
-cp .env.example .env     # lalu sesuaikan VITE_API_URL bila perlu
-npm install
-npm run dev              # http://localhost:5173
-```
+Currently, two official plugins are available:
 
-Backend Django harus jalan di `VITE_API_URL` (default `http://localhost:8000`),
-dan `backend/.env` berisi `CORS_ALLOWED_ORIGINS=http://localhost:5173`.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-Perintah lain: `npm run build`, `npm run lint`.
+## React Compiler
 
-## Struktur `src/`
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- `config.js`: nama situs (ganti setelah objek dipilih)
-- `lib/api.js`: fungsi `api()` untuk memanggil Django. `lib/auth.js`: token login
-- `hooks/useFetch.js`: GET dengan state loading/error. `hooks/useTitle.js`: judul tab
-- `components/`: `Layout` (header, footer), `ProtectedRoute`, `Status`
-- `pages/`: satu file per halaman di tabel B1/B2 tugas. Banyak yang masih TODO.
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
