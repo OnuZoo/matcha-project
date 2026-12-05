@@ -48,9 +48,9 @@ PROFIL = {
     "jam_layanan": "belum tersedia",
     "gambar_utama": "",  # mis. "hero.jpg"
     "angka_penting": [  # tepat 3 item: (label, nilai)
-        ("Total Peserta Didik", "47 Siswa"),
+        ("Total Peserta Didik", "69 Siswa"),
         ("Prestasi (Jun–Des 2026)", "22 Capaian"),
-        ("Tahun Berdiri", "1979"),
+        ("Terakreditasi", "B"),
     ],
 }
 
@@ -59,7 +59,7 @@ PENGURUS = [
         "nama": "Triyono, M.Pd.",
         "jabatan": "Kepala Sekolah",
         "periode": "belum tersedia",
-        "foto": "",
+        "foto": "kepsek.jpg",
         "urutan": 1,
     },
     {
@@ -217,5 +217,6 @@ AGENDA = [
 
 TAUTAN = [
     {"nama": "PP Muhammadiyah", "url": "https://muhammadiyah.or.id", "urutan": 1},
-    {"nama": "Instagram SMP Muhammadiyah 3 Sukolilo (@smpmuhammadiyah3sukolilo)", "url": "https://www.instagram.com/smpmuhammadiyah3sukolilo/", "urutan": 2},
+    {"nama": "Email Sekolah", "url": "smp_muh3skl@yahoo.co.id", "urutan": 2},
+    {"nama": "Instagram SMP Muhammadiyah 3 Sukolilo (@smpmuhammadiyah3sukolilo)", "url": "https://www.instagram.com/smpmuhammadiyah3sukolilo/", "urutan": 3},
 ]
