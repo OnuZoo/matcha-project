@@ -89,11 +89,15 @@ class AgendaViewSet(PublikViewSet):
 class BeritaViewSet(PublikViewSet):
     """Hanya berita terbit. Draf / tanggal masa depan -> 404. Pagination 6."""
 
-    queryset = Berita.objects.terbit()
     lookup_field = "slug"
     pagination_class = PageNumberPagination  # PAGE_SIZE=6 dari settings
     filter_backends = [SearchFilter]
     search_fields = ["judul", "isi"]
+
+    def get_queryset(self):
+        # Harus di sini, BUKAN atribut kelas: terbit() memakai waktu "sekarang"
+        # dan akan membeku pada saat server start kalau dipanggil saat import.
+        return Berita.objects.terbit()
 
     def get_serializer_class(self):
         if self.action == "retrieve":
