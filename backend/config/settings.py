@@ -173,6 +173,7 @@ REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     # Dipakai throttle_scope = 'pesan' pada POST /api/pesan/
     'DEFAULT_THROTTLE_RATES': {'pesan': '5/hour'},
+    'NUM_PROXIES': 1,
 }
 
 SIMPLE_JWT = {
