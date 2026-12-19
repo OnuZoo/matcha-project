@@ -167,7 +167,7 @@ export default function Profil() {
                     <h3>Jam Operasional</h3>
                     <div className="jam-baris">
                       {p.jam_layanan
-                        .split(/\s*\|\s*|\r?\n|(?=(?:Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)(?:[–-]|s\.?d\.?|:|\s))/i)
+                        .split(/\s*\|\s*|\r?\n|(?<!(?:–|-|s\.?d\.?|s\/d)\s*)(?=\b(?:Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)\s*:)/i)
                         .map((s) => s.trim())
                         .filter(Boolean)
                         .map((baris, i) => (
@@ -176,6 +176,7 @@ export default function Profil() {
                     </div>
                   </div>
                 )}
+
               </Reveal>
             </aside>
           </div>
