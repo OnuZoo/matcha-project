@@ -32,13 +32,14 @@ function Brand({ onClick }) {
       aria-label={`${SITE.nama} - Beranda`}
     >
       <img
-        src="./img/logo.png"
+        src="/img/logo.png"
         alt={`Logo ${SITE.nama}`}
         className="logo-gambar"
       />
     </Link>
   )
 }
+
 
 export default function Layout() {
   const [terbuka, setTerbuka] = useState(false)
