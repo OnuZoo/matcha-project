@@ -1,0 +1,22 @@
+.masuk-wrap {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  padding-block: 3rem;
+  background: var(--green-50);
+}
+.masuk-wrap .kartu-form {
+  width: 100%;
+  max-width: 26rem;
+  border: 1px solid var(--line);
+  animation: zoom-masuk 0.6s var(--ease) both;
+}
+.masuk-ikon {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 1rem;
+  background: var(--green-900);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.2rem;
+}

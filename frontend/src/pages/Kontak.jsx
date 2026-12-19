@@ -1,77 +1,72 @@
-import { useState } from 'react'
+import FormPesan from '../components/FormPesan'
+import { Ikon } from '../components/Icons'
+import PageHero from '../components/PageHero'
+import Reveal from '../components/Reveal'
 import { Galat, Memuat } from '../components/Status'
 import { useFetch } from '../hooks/useFetch'
 import { useTitle } from '../hooks/useTitle'
-import { api } from '../lib/api'
-
-const KOSONG = { nama: '', email: '', subjek: '', pesan: '' }
+import '../components/InfoKartu.css'
+import './Kontak.css'
 
 export default function Kontak() {
   useTitle('Kontak')
   const profil = useFetch('/api/profil/')
-  const [form, setForm] = useState(KOSONG)
-  const [errors, setErrors] = useState({}) // { email: ['...'], ... }
-  const [umum, setUmum] = useState('')     // error non-field (mis. 429, API mati)
-  const [sukses, setSukses] = useState(false)
-  const [mengirim, setMengirim] = useState(false)
-
-  const ubah = (e) => setForm({ ...form, [e.target.name]: e.target.value })
-
-  async function kirim(e) {
-    e.preventDefault()
-    setErrors({})
-    setUmum('')
-    setSukses(false)
-    setMengirim(true)
-    try {
-      await api('/api/pesan/', { method: 'POST', body: form })
-      setForm(KOSONG)
-      setSukses(true)
-    } catch (err) {
-      if (err.status === 400 && err.data) setErrors(err.data)
-      else if (err.status === 429) setUmum('Terlalu banyak pesan. Coba lagi nanti.')
-      else setUmum(err.message)
-    } finally {
-      setMengirim(false)
-    }
-  }
-
-  const field = (name, label, textarea) => {
-    const Tag = textarea ? 'textarea' : 'input'
-    return (
-      <label key={name}>
-        {label}
-        <Tag name={name} value={form[name]} onChange={ubah} rows={textarea ? 5 : undefined}
-             type={name === 'email' ? 'email' : undefined} />
-        {errors[name]?.map((m) => <span key={m} className="galat-field">{m}</span>)}
-      </label>
-    )
-  }
+  const p = profil.data
 
   return (
-    <section>
-      <h1>Kontak</h1>
-      {profil.loading && <Memuat />}
-      {profil.error && <Galat error={profil.error} />}
-      {profil.data && (
-        <ul>
-          <li>Alamat: {profil.data.alamat}</li>
-          {profil.data.telepon && <li>Telepon: {profil.data.telepon}</li>}
-          {profil.data.email && <li>Email: {profil.data.email}</li>}
-          {profil.data.jam_layanan && <li>Jam layanan: {profil.data.jam_layanan}</li>}
-        </ul>
-      )}
-
-      <h2>Kirim pesan</h2>
-      <form onSubmit={kirim} className="form" noValidate>
-        {field('nama', 'Nama')}
-        {field('email', 'Email')}
-        {field('subjek', 'Subjek')}
-        {field('pesan', 'Pesan', true)}
-        {umum && <p className="status galat" role="alert">{umum}</p>}
-        {sukses && <p className="status" role="status">Pesan terkirim. Terima kasih!</p>}
-        <button type="submit" disabled={mengirim}>{mengirim ? 'Mengirim…' : 'Kirim'}</button>
-      </form>
-    </section>
+    <>
+      <PageHero
+        remah={[{ label: 'Kontak' }]}
+        judul={<>Hubungi <em>kami</em></>}
+        deskripsi="Ada pertanyaan atau ingin berkunjung? Kirim pesan atau temui kami langsung."
+      />
+      <section className="container page-body">
+        <div className="kontak-halaman">
+          <div>
+            {profil.loading && <Memuat />}
+            {profil.error && <Galat error={profil.error} />}
+            {p && (
+              <div className="info-kolom">
+                <Reveal variant="kiri">
+                  <div className="info-kartu">
+                    <span className="ikon-kotak"><Ikon nama="pin" /></span>
+                    <div><small>Alamat</small><span>{p.alamat}</span></div>
+                  </div>
+                </Reveal>
+                {p.telepon && (
+                  <Reveal variant="kiri" delay={80}>
+                    <div className="info-kartu">
+                      <span className="ikon-kotak"><Ikon nama="telp" /></span>
+                      <div><small>Telepon</small><span>{p.telepon}</span></div>
+                    </div>
+                  </Reveal>
+                )}
+                {p.email && (
+                  <Reveal variant="kiri" delay={160}>
+                    <div className="info-kartu">
+                      <span className="ikon-kotak"><Ikon nama="surel" /></span>
+                      <div><small>Email</small><a href={`mailto:${p.email}`}>{p.email}</a></div>
+                    </div>
+                  </Reveal>
+                )}
+                {p.jam_layanan && (
+                  <Reveal variant="kiri" delay={240}>
+                    <div className="info-kartu">
+                      <span className="ikon-kotak"><Ikon nama="jam" /></span>
+                      <div><small>Jam layanan</small><span>{p.jam_layanan}</span></div>
+                    </div>
+                  </Reveal>
+                )}
+              </div>
+            )}
+          </div>
+          <Reveal variant="kanan" className="kartu-form">
+            <h3>Kirim pesan</h3>
+            <p>Isi formulir berikut, pesan akan diterima oleh pengurus.</p>
+            <FormPesan />
+          </Reveal>
+        </div>
+      </section>
+    </>
   )
 }

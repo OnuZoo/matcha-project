@@ -1,0 +1,18 @@
+.kontak-halaman {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+.kontak-halaman .info-kolom {
+  grid-auto-rows: auto;
+}
+.kontak-halaman .kartu-form {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+@media (max-width: 56rem) {
+  .kontak-halaman {
+    grid-template-columns: 1fr;
+  }
+}

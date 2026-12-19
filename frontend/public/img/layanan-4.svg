@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c5440"/><stop offset="1" stop-color="#35b383"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="680" cy="108" r="150" fill="#fff" opacity=".10"/>
+<circle cx="80" cy="570" r="210" fill="#fff" opacity=".08"/>
+
+<path d="M400 160c130 0 220 80 220 180 0 60-50 70-90 56-40-14-60 20-40 60 14 28-20 44-90 44-130 0-200-90-200-170 0-100 90-170 200-170z" fill="#ffffff" opacity=".95"/>
+<circle cx="290" cy="270" r="26" fill="#f5b50a"/><circle cx="380" cy="226" r="26" fill="#0f6b4a"/><circle cx="480" cy="240" r="26" fill="#ef6b5b"/><circle cx="540" cy="316" r="26" fill="#5ab4e8"/>
+<g opacity=".85"><rect x="668" y="560" width="116" height="26" rx="13" fill="#052e22" opacity=".55"/><text x="726" y="578" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">GAMBAR CONTOH</text></g></svg>

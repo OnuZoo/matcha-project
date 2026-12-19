@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b7a4f"/><stop offset="1" stop-color="#53c18a"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="680" cy="108" r="150" fill="#fff" opacity=".10"/>
+<circle cx="80" cy="570" r="210" fill="#fff" opacity=".08"/>
+
+<rect x="120" y="190" width="560" height="320" rx="14" fill="none" stroke="#ffffff" stroke-width="8" opacity=".9"/>
+<line x1="400" y1="190" x2="400" y2="510" stroke="#ffffff" stroke-width="8" opacity=".9"/>
+<circle cx="400" cy="350" r="62" fill="none" stroke="#ffffff" stroke-width="8" opacity=".9"/>
+<circle cx="400" cy="350" r="30" fill="#f5b50a"/>
+<path d="M400 320l22 16-8 26h-28l-8-26z" fill="#073a2b" opacity=".7"/>
+<g opacity=".85"><rect x="668" y="560" width="116" height="26" rx="13" fill="#052e22" opacity=".55"/><text x="726" y="578" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">GAMBAR CONTOH</text></g></svg>

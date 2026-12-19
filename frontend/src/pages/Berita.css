@@ -1,0 +1,36 @@
+.cari,
+.paginasi {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cari {
+  margin-bottom: 2rem;
+  max-width: 32rem;
+}
+.cari input {
+  flex: 1;
+  min-width: 12rem;
+  width: auto;
+  background: var(--white);
+}
+.paginasi {
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+.paginasi span {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--muted);
+  padding-inline: 0.5rem;
+}
+.paginasi button {
+  background: var(--white);
+  color: var(--green-900);
+  border-color: var(--line);
+}
+.paginasi button:hover:not(:disabled) {
+  border-color: var(--green-700);
+  color: var(--green-700);
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e5f45"/><stop offset="1" stop-color="#12805b"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="680" cy="108" r="150" fill="#fff" opacity=".10"/>
+<circle cx="80" cy="570" r="210" fill="#fff" opacity=".08"/>
+
+<rect x="220" y="190" width="360" height="230" rx="16" fill="#073a2b"/>
+<rect x="236" y="206" width="328" height="198" rx="8" fill="#ffffff"/>
+<rect x="256" y="230" width="150" height="14" rx="7" fill="#0f6b4a"/><rect x="256" y="256" width="250" height="10" rx="5" fill="#cfe7da"/><rect x="256" y="276" width="210" height="10" rx="5" fill="#cfe7da"/>
+<rect x="256" y="310" width="90" height="70" rx="8" fill="#f5b50a"/><rect x="360" y="310" width="90" height="70" rx="8" fill="#b7dfc8"/><rect x="464" y="310" width="70" height="70" rx="8" fill="#fde68a"/>
+<path d="M180 430h440l-30 40H210z" fill="#d6e9de"/>
+<g opacity=".85"><rect x="668" y="560" width="116" height="26" rx="13" fill="#052e22" opacity=".55"/><text x="726" y="578" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">GAMBAR CONTOH</text></g></svg>

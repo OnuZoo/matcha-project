@@ -1,0 +1,15 @@
+.grid-halaman.empat {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 62rem) {
+  .grid-halaman,
+  .grid-halaman.empat {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 36rem) {
+  .grid-halaman,
+  .grid-halaman.empat {
+    grid-template-columns: 1fr;
+  }
+}

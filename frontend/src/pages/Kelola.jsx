@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import PageHero from "../components/PageHero";
 import { Galat, Memuat } from "../components/Status";
 import { useTitle } from "../hooks/useTitle";
 import { api } from "../lib/api";
 import { clearToken } from "../lib/auth";
 import { tanggalJam } from "../lib/format";
+import "./Kelola.css";
 
 // Ambil daftar dari endpoint kelola (pakai token). Ganti path/reload -> muat ulang.
 function useKelolaList(path, reload) {
@@ -248,7 +250,7 @@ function TabBerita() {
       )}
       {data?.results.length === 0 && <p>Belum ada berita.</p>}
       {data?.results.length > 0 && (
-        <div className="gulir">
+        <div className="tabel-gulir">
           <table className="tabel">
             <thead>
               <tr>
@@ -368,28 +370,40 @@ export default function Kelola() {
   }
 
   return (
-    <section>
-      <h1>Kelola</h1>
-      <div className="baris-tombol">
-        <button
-          type="button"
-          className={tab === "berita" ? "" : "sekunder"}
-          onClick={() => setTab("berita")}
-        >
-          Berita
-        </button>
-        <button
-          type="button"
-          className={tab === "pesan" ? "" : "sekunder"}
-          onClick={() => setTab("pesan")}
-        >
-          Pesan masuk
-        </button>
-        <button type="button" className="bahaya" onClick={keluar}>
-          Keluar
-        </button>
-      </div>
-      {tab === "berita" ? <TabBerita /> : <TabPesan />}
-    </section>
+    <>
+      <PageHero
+        remah={[{ label: "Kelola" }]}
+        judul={
+          <>
+            Kelola <em>konten</em>
+          </>
+        }
+        deskripsi="Tambah dan ubah berita, serta baca pesan yang masuk dari pengunjung."
+      />
+      <section className="container page-body">
+        <div className="kelola-tab">
+          <div className="baris-tombol">
+            <button
+              type="button"
+              className={tab === "berita" ? "" : "sekunder"}
+              onClick={() => setTab("berita")}
+            >
+              Berita
+            </button>
+            <button
+              type="button"
+              className={tab === "pesan" ? "" : "sekunder"}
+              onClick={() => setTab("pesan")}
+            >
+              Pesan masuk
+            </button>
+            <button type="button" className="bahaya" onClick={keluar}>
+              Keluar
+            </button>
+          </div>
+        </div>
+        {tab === "berita" ? <TabBerita /> : <TabPesan />}
+      </section>
+    </>
   );
 }

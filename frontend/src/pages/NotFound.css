@@ -1,0 +1,21 @@
+.nf {
+  text-align: center;
+  padding-block: clamp(4rem, 10vw, 7rem);
+}
+.nf-angka {
+  font-size: clamp(5rem, 16vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--green-800);
+}
+.nf-angka em {
+  color: var(--yellow-500);
+  display: inline-block;
+  animation: melayang 3s ease-in-out infinite;
+}
+.nf p {
+  color: var(--muted);
+  margin: 1rem auto 1.75rem;
+  max-width: 28rem;
+}

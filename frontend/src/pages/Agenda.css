@@ -1,0 +1,68 @@
+.agenda-bagian + .agenda-bagian {
+  margin-top: 3rem;
+}
+.agenda-bagian > h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.agenda-bagian > h2::before {
+  content: "";
+  width: 0.35rem;
+  height: 1.4rem;
+  border-radius: 4px;
+  background: var(--yellow-500);
+}
+.agenda-daftar {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.agenda-kartu {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.3rem;
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    border-color 0.3s;
+}
+.agenda-kartu:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: var(--green-200);
+}
+.agenda-kartu .tile-tanggal {
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 0.9rem;
+  animation: none;
+  box-shadow: none;
+}
+.agenda-kartu .tile-tanggal strong {
+  font-size: 1.5rem;
+}
+.agenda-kartu h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+.agenda-kartu p {
+  margin: 0.4rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.agenda-kartu.lampau .tile-tanggal {
+  background: var(--green-100);
+  color: var(--green-800);
+}
+.agenda-kartu.lampau .tile-tanggal span {
+  color: var(--yellow-600);
+}

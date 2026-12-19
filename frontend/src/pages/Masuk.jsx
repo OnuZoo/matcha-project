@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Ikon, Logo } from '../components/Icons'
+import { useTitle } from '../hooks/useTitle'
 import { api } from '../lib/api'
 import { setToken } from '../lib/auth'
-import { useTitle } from '../hooks/useTitle'
+import './Masuk.css'
 
 export default function Masuk() {
   useTitle('Masuk')
@@ -36,20 +38,28 @@ export default function Masuk() {
   }
 
   return (
-    <section>
-      <h1>Masuk pengurus</h1>
-      <form onSubmit={kirim} className="form">
-        <label>
-          Nama pengguna
-          <input name="username" value={form.username} onChange={ubah} autoComplete="username" required />
-        </label>
-        <label>
-          Kata sandi
-          <input name="password" type="password" value={form.password} onChange={ubah} autoComplete="current-password" required />
-        </label>
-        {pesan && <p className="status galat" role="alert">{pesan}</p>}
-        <button type="submit" disabled={mengirim}>{mengirim ? 'Memproses…' : 'Masuk'}</button>
-      </form>
+    <section className="masuk-wrap">
+      <div className="container" style={{ display: 'grid', placeItems: 'center' }}>
+        <div className="kartu-form">
+          <span className="masuk-ikon"><Logo ukuran={30} /></span>
+          <h1 style={{ fontSize: '1.6rem' }}>Masuk pengurus</h1>
+          <p>Khusus pengurus untuk mengelola berita dan pesan masuk.</p>
+          <form onSubmit={kirim} className="form">
+            <label>
+              Nama pengguna
+              <input name="username" value={form.username} onChange={ubah} autoComplete="username" required />
+            </label>
+            <label>
+              Kata sandi
+              <input name="password" type="password" value={form.password} onChange={ubah} autoComplete="current-password" required />
+            </label>
+            {pesan && <p className="status galat" role="alert">{pesan}</p>}
+            <button type="submit" className="tombol-kuning tombol-lg tombol-blok" disabled={mengirim}>
+              {mengirim ? 'Memproses…' : <>Masuk <Ikon nama="panah" ukuran={18} className="panah" /></>}
+            </button>
+          </form>
+        </div>
+      </div>
     </section>
   )
 }

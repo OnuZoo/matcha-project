@@ -1,9 +1,13 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { Galat, Memuat } from '../components/Status'
+import { useSearchParams } from 'react-router-dom'
+import { Ikon } from '../components/Icons'
+import { KartuBerita } from '../components/Kartu'
+import PageHero from '../components/PageHero'
+import Reveal from '../components/Reveal'
+import { Galat, Rangka } from '../components/Status'
 import { useFetch } from '../hooks/useFetch'
 import { useTitle } from '../hooks/useTitle'
-import { tanggal } from '../lib/format'
+import './Berita.css'
 
 export default function Berita() {
   useTitle('Berita')
@@ -29,49 +33,54 @@ export default function Berita() {
     if (q) baru.q = q
     if (halaman > 1) baru.page = halaman
     setParams(baru)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
-    <section>
-      <h1>Berita</h1>
-
-      <form onSubmit={cari} className="cari" role="search">
-        <input
-          type="search"
-          value={kata}
-          onChange={(e) => setKata(e.target.value)}
-          placeholder="Cari berita…"
-          aria-label="Cari berita"
-        />
-        <button type="submit">Cari</button>
-      </form>
-
-      {loading && <Memuat />}
-      {error && <Galat error={error} />}
-      {data?.results.length === 0 && <p>Tidak ada berita yang cocok.</p>}
-
-      <div className="grid">
-        {data?.results.map((b) => (
-          <article key={b.id} className="kartu">
-            {b.gambar_sampul && <img src={b.gambar_sampul} alt="" />}
-            <h3><Link to={`/berita/${b.slug}`}>{b.judul}</Link></h3>
-            <p className="kecil">{tanggal(b.tanggal_terbit)}</p>
-            <p>{b.ringkasan}</p>
-          </article>
-        ))}
-      </div>
-
-      {data && (
-        <nav className="paginasi" aria-label="Halaman berita">
-          <button type="button" disabled={!data.previous} onClick={() => ke(page - 1)}>
-            ← Sebelumnya
+    <>
+      <PageHero
+        remah={[{ label: 'Berita' }]}
+        judul={<>Berita <em>terbaru</em></>}
+        deskripsi="Kabar kegiatan, prestasi, dan informasi dari sekolah."
+      />
+      <section className="container page-body">
+        <form onSubmit={cari} className="cari" role="search">
+          <input
+            type="search"
+            value={kata}
+            onChange={(e) => setKata(e.target.value)}
+            placeholder="Cari berita…"
+            aria-label="Cari berita"
+          />
+          <button type="submit">
+            <Ikon nama="kirim" ukuran={16} /> Cari
           </button>
-          <span> Halaman {page} dari {Math.max(1, Math.ceil(data.count / 6))} </span>
-          <button type="button" disabled={!data.next} onClick={() => ke(page + 1)}>
-            Berikutnya →
-          </button>
-        </nav>
-      )}
-    </section>
+        </form>
+
+        {loading && <Rangka jumlah={3} tinggi="20rem" />}
+        {error && <Galat error={error} />}
+        {data?.results.length === 0 && <p className="kosong">Tidak ada berita yang cocok.</p>}
+
+        <div className="grid-halaman">
+          {data?.results.map((b, i) => (
+            <Reveal key={`${page}-${b.id}`} delay={(i % 3) * 90} className="rev-penuh">
+              <KartuBerita b={b} i={i} />
+            </Reveal>
+          ))}
+        </div>
+
+        {data && (
+          <nav className="paginasi" aria-label="Halaman berita">
+            <button type="button" disabled={!data.previous} onClick={() => ke(page - 1)}>
+              ← Sebelumnya
+            </button>
+            <span> Halaman {page} dari {Math.max(1, Math.ceil(data.count / 6))} </span>
+            <button type="button" disabled={!data.next} onClick={() => ke(page + 1)}>
+              Berikutnya →
+            </button>
+          </nav>
+        )}
+      </section>
+    </>
   )
 }

@@ -1,26 +1,34 @@
-import { Link } from 'react-router-dom'
-import { Galat, Memuat } from '../components/Status'
+import { KartuLayanan } from '../components/Kartu'
+import PageHero from '../components/PageHero'
+import Reveal from '../components/Reveal'
+import { Galat, Rangka } from '../components/Status'
 import { useFetch } from '../hooks/useFetch'
 import { useTitle } from '../hooks/useTitle'
+import './Layanan.css'
 
 export default function Layanan() {
   useTitle('Layanan')
   const { data, loading, error } = useFetch('/api/layanan/')
 
   return (
-    <section>
-      <h1>Layanan & Program</h1>
-      {loading && <Memuat />}
-      {error && <Galat error={error} />}
-      <div className="grid">
-        {data?.map((l) => (
-          <article key={l.id} className="kartu">
-            {l.gambar && <img src={l.gambar} alt="" />}
-            <h3><Link to={`/layanan/${l.slug}`}>{l.nama}</Link></h3>
-            <p>{l.ringkasan}</p>
-          </article>
-        ))}
+    <>
+      <PageHero
+        remah={[{ label: 'Layanan' }]}
+        judul={<>Layanan &amp; <em>program</em></>}
+        deskripsi="Pembelajaran, pembinaan karakter, dan pengembangan bakat peserta didik."
+      />
+      <div className="container page-body">
+        {loading && <Rangka jumlah={4} tinggi="22rem" />}
+        {error && <Galat error={error} />}
+        {data?.length === 0 && <p className="kosong">Belum ada layanan.</p>}
+        <div className="grid-halaman empat">
+          {data?.map((l, i) => (
+            <Reveal key={l.id} delay={(i % 4) * 90} className="rev-penuh">
+              <KartuLayanan l={l} i={i} unggulan={i === 0} />
+            </Reveal>
+          ))}
+        </div>
       </div>
-    </section>
+    </>
   )
 }

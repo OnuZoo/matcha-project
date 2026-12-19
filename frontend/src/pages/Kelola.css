@@ -1,0 +1,90 @@
+.baris-tombol {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: 0.75rem;
+}
+.kelola-tab {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.5rem;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.kelola-tab .baris-tombol {
+  margin: 0;
+  width: 100%;
+}
+.kelola-tab button:last-child {
+  margin-left: auto;
+}
+.tabel-gulir {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 34rem;
+}
+.tabel th {
+  background: var(--green-900);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.tabel th,
+.tabel td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+.tabel td {
+  border-top: 1px solid var(--line);
+}
+.tabel tbody tr {
+  transition: background 0.2s;
+}
+.tabel tbody tr:hover {
+  background: var(--green-50);
+}
+.tabel .baris-tombol {
+  margin: 0;
+}
+.tabel button {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+.kartu {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.3rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+.kartu p {
+  margin-bottom: 0.5rem;
+}
+.pesan {
+  margin-bottom: 1rem;
+}
+.belum-dibaca {
+  color: var(--danger);
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+.form h2 {
+  font-size: 1.4rem;
+}

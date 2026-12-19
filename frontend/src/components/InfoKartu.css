@@ -1,0 +1,51 @@
+.info-kolom {
+  display: grid;
+  gap: 1.1rem;
+  grid-auto-rows: 1fr;
+}
+.info-kolom > .reveal {
+  display: flex;
+}
+.info-kolom > .reveal > .info-kartu {
+  flex: 1;
+}
+.info-kartu {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.3rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    border-color 0.3s;
+}
+.info-kartu:hover {
+  transform: translateX(6px);
+  box-shadow: var(--shadow);
+  border-color: var(--green-200);
+}
+.info-kartu small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--yellow-600);
+  margin-bottom: 0.2rem;
+}
+.info-kartu span,
+.info-kartu a {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+  text-decoration: none;
+  word-break: break-word;
+}
+@media (max-width: 56rem) {
+  .info-kartu:hover {
+    transform: none;
+  }
+}

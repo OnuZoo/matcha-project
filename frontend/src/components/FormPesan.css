@@ -1,0 +1,28 @@
+.kartu-form {
+  background: var(--white);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  box-shadow: var(--shadow-lg);
+}
+.kartu-form h3 {
+  font-size: 1.3rem;
+}
+.kartu-form > p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin: 0.3rem 0 1.2rem;
+}
+.kartu-form .form {
+  max-width: none;
+}
+.form-dua {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 30rem) {
+  .form-dua {
+    grid-template-columns: 1fr;
+  }
+}
