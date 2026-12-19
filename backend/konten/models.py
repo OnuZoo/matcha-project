@@ -229,3 +229,31 @@ class Tautan(models.Model):
 
     def __str__(self):
         return self.nama
+
+class Prasarana(models.Model):
+    class Kategori(models.TextChoices):
+        PEMBELAJARAN = "pembelajaran", "Pembelajaran"
+        LAB_PERPUS = "lab_perpus", "Laboratorium & Perpustakaan"
+        ADMINISTRASI = "administrasi", "Administrasi & Penunjang"
+        SANITASI = "sanitasi", "Sanitasi"
+
+    nama = models.CharField(max_length=150, unique=True)
+    kategori = models.CharField(
+        max_length=32,
+        choices=Kategori.choices,
+        default=Kategori.PEMBELAJARAN,
+    )
+    panjang_m = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+    lebar_m = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+    kondisi = models.CharField(max_length=80, blank=True)
+    keterangan = models.CharField(max_length=255, blank=True)
+    urutan = models.PositiveIntegerField(default=0)
+    aktif = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["urutan", "nama"]
+        verbose_name = "Prasarana"
+        verbose_name_plural = "Prasarana"
+
+    def __str__(self):
+        return self.nama

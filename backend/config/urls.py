@@ -12,6 +12,7 @@ router = DefaultRouter()
 # publik
 router.register("pengurus", views.PengurusViewSet, basename="pengurus")
 router.register("guru", views.GuruViewSet, basename="guru")
+router.register("prasarana", views.PrasaranaViewSet, basename="prasarana")
 router.register("layanan", views.LayananViewSet, basename="layanan")
 router.register("berita", views.BeritaViewSet, basename="berita")
 router.register("agenda", views.AgendaViewSet, basename="agenda")

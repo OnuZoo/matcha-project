@@ -7,7 +7,7 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.permissions import AllowAny
 from rest_framework.throttling import ScopedRateThrottle
 
-from .models import Agenda, Berita, Guru, Layanan, Pengurus, Pesan, Profil, Tautan
+from .models import Agenda, Berita, Guru, Layanan, Pengurus, Pesan, Prasarana, Profil, Tautan
 from .permissions import IsStaffUser
 from .serializers import (
     AgendaSerializer,
@@ -20,6 +20,7 @@ from .serializers import (
     PengurusSerializer,
     PesanCreateSerializer,
     PesanKelolaSerializer,
+    PrasaranaSerializer,
     ProfilSerializer,
     TautanSerializer,
 )
@@ -65,6 +66,13 @@ class GuruViewSet(PublikViewSet):
 
     def get_queryset(self):
         return Guru.objects.filter(aktif=True).order_by("urutan", "nama")
+
+
+class PrasaranaViewSet(PublikViewSet):
+    serializer_class = PrasaranaSerializer
+
+    def get_queryset(self):
+        return Prasarana.objects.filter(aktif=True).order_by("urutan", "nama")
 
 
 class LayananViewSet(PublikViewSet):

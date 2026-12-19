@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Agenda, Berita, Guru, Layanan, Pengurus, Pesan, Profil, Tautan
+from .models import Agenda, Berita, Guru, Layanan, Pengurus, Pesan, Prasarana, Profil, Tautan
 
 BATAS_GAMBAR = 4 * 1024 * 1024  # 4 MB (batas request Vercel 4,5 MB)
 
@@ -122,3 +122,21 @@ class PesanKelolaSerializer(serializers.ModelSerializer):
         model = Pesan
         fields = ["id", "nama", "email", "subjek", "pesan", "waktu_kirim", "sudah_dibaca"]
         read_only_fields = ["nama", "email", "subjek", "pesan", "waktu_kirim"]
+
+
+class PrasaranaSerializer(serializers.ModelSerializer):
+    kategori_label = serializers.CharField(source="get_kategori_display", read_only=True)
+
+    class Meta:
+        model = Prasarana
+        fields = [
+            "id",
+            "nama",
+            "kategori",
+            "kategori_label",
+            "panjang_m",
+            "lebar_m",
+            "kondisi",
+            "keterangan",
+            "urutan",
+        ]
