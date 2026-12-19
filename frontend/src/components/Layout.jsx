@@ -175,9 +175,6 @@ export default function Layout() {
               Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework, bukan
               website resmi {SITE.nama}.
             </p>
-            {/* TODO: bila logo Muhammadiyah dipasang, tambahkan kredit:
-                "Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia
-                Commons, lisensi CC BY-SA 4.0." */}
           </div>
         </div>
       </footer>

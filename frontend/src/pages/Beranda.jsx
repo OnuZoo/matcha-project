@@ -77,7 +77,7 @@ export default function Beranda() {
 
           <div className="hero-visual">
             <div className="hero-foto">
-              <Gambar src={p?.gambar_utama} cadangan={GAMBAR.hero} alt="Gedung sekolah" loading="eager" />
+              <Gambar src="/img/hero.jpeg" cadangan={GAMBAR.hero} alt="Kegiatan SMP Muhammadiyah 3 Sukolilo" loading="eager" />
             </div>
           </div>
         </div>
