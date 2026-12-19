@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react'
 import Gambar from '../components/Gambar'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
@@ -9,11 +10,29 @@ import { contoh } from '../lib/gambar'
 import { pecahMisi } from '../lib/format'
 import './Profil.css'
 
+const KATEGORI_FILTER = [
+  { key: 'semua', label: 'Semua' },
+  { key: 'pembelajaran', label: 'Pembelajaran' },
+  { key: 'lab_perpus', label: 'Lab & Perpustakaan' },
+  { key: 'administrasi', label: 'Administrasi & Penunjang' },
+  { key: 'sanitasi', label: 'Sanitasi' },
+]
+
+function formatAngka(val) {
+  const num = Number(val)
+  if (!Number.isFinite(num)) return String(val)
+  return Number.isInteger(num) ? String(num) : num.toLocaleString('id-ID', { maximumFractionDigits: 2 })
+}
+
 export default function Profil() {
   useTitle('Profil')
   const profil = useFetch('/api/profil/')
   const pengurus = useFetch('/api/pengurus/')
   const guru = useFetch('/api/guru/')
+  const prasarana = useFetch('/api/prasarana/')
+
+  const [kategoriAktif, setKategoriAktif] = useState('semua')
+  const [modeTampilan, setModeTampilan] = useState('kartu')
 
   const p = profil.data
   const kepala =
@@ -23,6 +42,40 @@ export default function Profil() {
   const daftarGuru = Array.isArray(guru.data) ? guru.data : (guru.data?.results ?? [])
   const jumlahGty = daftarGuru.filter((g) => /gty|pty/i.test(g.status_kepegawaian)).length
   const jumlahHonor = daftarGuru.filter((g) => /honor/i.test(g.status_kepegawaian)).length
+
+  const daftarPrasarana = Array.isArray(prasarana.data)
+    ? prasarana.data
+    : (prasarana.data?.results ?? [])
+
+  const ringkasanPrasarana = useMemo(() => {
+    let totalLuas = 0
+    let terukur = 0
+    const perKategori = {}
+
+    for (const item of daftarPrasarana) {
+      const kat = item.kategori || 'lainnya'
+      perKategori[kat] = (perKategori[kat] || 0) + 1
+
+      const panjang = Number(item.panjang_m)
+      const lebar = Number(item.lebar_m)
+      if (panjang > 0 && lebar > 0) {
+        totalLuas += panjang * lebar
+        terukur += 1
+      }
+    }
+
+    return {
+      total: daftarPrasarana.length,
+      terukur,
+      totalLuas,
+      perKategori,
+    }
+  }, [daftarPrasarana])
+
+  const prasaranaTersaring = useMemo(() => {
+    if (kategoriAktif === 'semua') return daftarPrasarana
+    return daftarPrasarana.filter((item) => item.kategori === kategoriAktif)
+  }, [daftarPrasarana, kategoriAktif])
 
   return (
     <>
@@ -98,6 +151,20 @@ export default function Profil() {
                   <h3>Visi</h3>
                   <p>{p.visi}</p>
                 </div>
+                {p.jam_layanan && (
+                  <div className="kartu-jam">
+                    <h3>Jam Operasional</h3>
+                    <div className="jam-baris">
+                      {p.jam_layanan
+                        .split(/\s*\|\s*|\r?\n|(?=(?:Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)(?:[–-]|s\.?d\.?|:|\s))/i)
+                        .map((s) => s.trim())
+                        .filter(Boolean)
+                        .map((baris, i) => (
+                          <p key={i}>{baris}</p>
+                        ))}
+                    </div>
+                  </div>
+                )}
               </Reveal>
             </aside>
           </div>
@@ -141,6 +208,170 @@ export default function Profil() {
                     </tbody>
                   </table>
                 </div>
+              </>
+            )}
+          </Reveal>
+        </section>
+
+        <section className="prasarana-section" aria-label="Data Sarana dan Prasarana">
+          <Reveal>
+            <div className="prasarana-header">
+              <div>
+                <h2 className="sub-judul">Sarana &amp; Prasarana</h2>
+                <p className="teks prosa">
+                  Rekap ruang kelas, laboratorium, administrasi, dan sanitasi bersumber dari pendataan Dapodik.
+                </p>
+              </div>
+              {!prasarana.loading && !prasarana.error && daftarPrasarana.length > 0 && (
+                <div className="mode-toggle" role="group" aria-label="Mode tampilan prasarana">
+                  <button
+                    type="button"
+                    className={modeTampilan === 'kartu' ? 'aktif' : ''}
+                    onClick={() => setModeTampilan('kartu')}
+                  >
+                    Kartu
+                  </button>
+                  <button
+                    type="button"
+                    className={modeTampilan === 'tabel' ? 'aktif' : ''}
+                    onClick={() => setModeTampilan('tabel')}
+                  >
+                    Tabel
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {prasarana.loading && <Memuat />}
+            {prasarana.error && <Galat error={prasarana.error} />}
+
+            {!prasarana.loading && !prasarana.error && daftarPrasarana.length > 0 && (
+              <>
+                <div className="prasarana-ringkasan">
+                  <div className="ringkasan-kartu">
+                    <span>Total Ruang</span>
+                    <strong>{ringkasanPrasarana.total}</strong>
+                    <small>Entri aktif</small>
+                  </div>
+                  <div className="ringkasan-kartu">
+                    <span>Ukuran Terukur</span>
+                    <strong>{ringkasanPrasarana.terukur}</strong>
+                    <small>Dari {ringkasanPrasarana.total} prasarana</small>
+                  </div>
+                  <div className="ringkasan-kartu">
+                    <span>Akumulasi Luas</span>
+                    <strong>{formatAngka(ringkasanPrasarana.totalLuas)} m²</strong>
+                    <small>Panjang × Lebar terdata</small>
+                  </div>
+                  <div className="ringkasan-kartu">
+                    <span>Ruang Kelas</span>
+                    <strong>{ringkasanPrasarana.perKategori.pembelajaran ?? 0}</strong>
+                    <small>Pembelajaran utama</small>
+                  </div>
+                </div>
+
+                <div className="filter-pills" role="tablist" aria-label="Filter kategori prasarana">
+                  {KATEGORI_FILTER.map((tab) => {
+                    const count =
+                      tab.key === 'semua'
+                        ? daftarPrasarana.length
+                        : (ringkasanPrasarana.perKategori[tab.key] ?? 0)
+                    return (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        role="tab"
+                        aria-selected={kategoriAktif === tab.key}
+                        className={`filter-pill ${kategoriAktif === tab.key ? 'aktif' : ''}`}
+                        onClick={() => setKategoriAktif(tab.key)}
+                      >
+                        {tab.label} <span>{count}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+
+                {modeTampilan === 'kartu' ? (
+                  <div className="prasarana-grid">
+                    {prasaranaTersaring.map((item, idx) => {
+                      const panjang = Number(item.panjang_m)
+                      const lebar = Number(item.lebar_m)
+                      const punyaUkuran = panjang > 0 && lebar > 0
+                      const luas = punyaUkuran ? panjang * lebar : null
+
+                      return (
+                        <article key={item.id} className="kartu-prasarana">
+                          <div className="kartu-prasarana-atas">
+                            <span className="badge-kategori">
+                              {item.kategori_label ?? item.kategori}
+                            </span>
+                            <span className="nomor-ruang">#{String(item.urutan || idx + 1).padStart(2, '0')}</span>
+                          </div>
+                          <h3>{item.nama}</h3>
+                          <div className="dimensi-box">
+                            <div>
+                              <small>Panjang × Lebar</small>
+                              <strong>
+                                {punyaUkuran
+                                  ? `${formatAngka(panjang)} × ${formatAngka(lebar)} m`
+                                  : 'Belum terdata'}
+                              </strong>
+                            </div>
+                            <div className="luas-pill">
+                              {luas !== null ? `${formatAngka(luas)} m²` : '0 m²'}
+                            </div>
+                          </div>
+                          <div className="kartu-prasarana-bawah">
+                            <span className={`status-kondisi ${item.kondisi ? 'baik' : 'kosong'}`}>
+                              {item.kondisi || 'Data belum lengkap'}
+                            </span>
+                            {item.keterangan && (
+                              <span className="catatan-ruang">{item.keterangan}</span>
+                            )}
+                          </div>
+                        </article>
+                      )
+                    })}
+                  </div>
+                ) : (
+                  <div className="guru-tabel-wrap">
+                    <table className="guru-tabel">
+                      <thead>
+                        <tr>
+                          <th>No</th>
+                          <th>Nama Ruang / Prasarana</th>
+                          <th>Kategori</th>
+                          <th>Panjang × Lebar</th>
+                          <th>Luas</th>
+                          <th>Kondisi</th>
+                          <th>Keterangan</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {prasaranaTersaring.map((item, idx) => {
+                          const panjang = Number(item.panjang_m)
+                          const lebar = Number(item.lebar_m)
+                          const punyaUkuran = panjang > 0 && lebar > 0
+                          return (
+                            <tr key={item.id}>
+                              <td>{idx + 1}</td>
+                              <td><strong>{item.nama}</strong></td>
+                              <td>{item.kategori_label ?? item.kategori}</td>
+                              <td>
+                                {punyaUkuran
+                                  ? `${formatAngka(panjang)} × ${formatAngka(lebar)} m`
+                                  : '—'}
+                              </td>
+                              <td>{punyaUkuran ? `${formatAngka(panjang * lebar)} m²` : '—'}</td>
+                              <td>{item.kondisi || '—'}</td>
+                              <td>{item.keterangan || '—'}</td>
+                            </tr>
+                          )
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </>
             )}
           </Reveal>
