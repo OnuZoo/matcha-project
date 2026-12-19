@@ -3,6 +3,7 @@ from django.contrib import admin
 from .models import (
     Agenda,
     Berita,
+    Ekstrakurikuler,
     Guru,
     Layanan,
     Pengurus,
@@ -80,6 +81,23 @@ class ProgramUnggulanAdmin(admin.ModelAdmin):
 
     def save_model(self, request, obj, form, change):
         obj.kategori = Layanan.Kategori.UNGGULAN
+        super().save_model(request, obj, form, change)
+
+
+@admin.register(Ekstrakurikuler)
+class EkstrakurikulerAdmin(admin.ModelAdmin):
+    list_display = ("nama", "ringkasan", "urutan")
+    list_editable = ("urutan",)
+    search_fields = ("nama", "ringkasan")
+    prepopulated_fields = {"slug": ("nama",)}
+    fields = ("nama", "slug", "ringkasan", "deskripsi", "gambar", "urutan")
+    ordering = ("urutan", "nama")
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).filter(kategori=Layanan.Kategori.EKSTRAKURIKULER)
+
+    def save_model(self, request, obj, form, change):
+        obj.kategori = Layanan.Kategori.EKSTRAKURIKULER
         super().save_model(request, obj, form, change)
 
 

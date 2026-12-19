@@ -161,6 +161,13 @@ class ProgramUnggulan(Layanan):
         verbose_name_plural = "program unggulan"
 
 
+class Ekstrakurikuler(Layanan):
+    class Meta:
+        proxy = True
+        verbose_name = "ekstrakurikuler"
+        verbose_name_plural = "ekstrakurikuler"
+
+
 class BeritaQuerySet(models.QuerySet):
     def terbit(self):
         """Hanya yang berstatus terbit DAN tanggalnya sudah lewat."""
