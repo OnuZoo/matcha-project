@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Agenda, Berita, Layanan, Pengurus, Pesan, Profil, Tautan
+from .models import Agenda, Berita, Guru, Layanan, Pengurus, Pesan, Profil, Tautan
 
 admin.site.site_header = "Admin Website SMP Muhammadiyah 3 Sukolilo"
 admin.site.site_title = "Admin SMP Muhammadiyah 3 Sukolilo"
@@ -24,6 +24,25 @@ class PengurusAdmin(admin.ModelAdmin):
     list_editable = ("urutan",)
     search_fields = ("nama", "jabatan")
     list_filter = ("periode",)
+
+
+@admin.register(Guru)
+class GuruAdmin(admin.ModelAdmin):
+    list_display = (
+        "nama",
+        "jenis_ptk",
+        "status_kepegawaian",
+        "jenjang_prodi",
+        "sertifikasi",
+        "tugas_tambahan",
+        "mapel",
+        "urutan",
+        "aktif",
+    )
+    list_editable = ("urutan", "aktif")
+    list_filter = ("jenis_ptk", "status_kepegawaian", "aktif")
+    search_fields = ("nama", "jenjang_prodi", "sertifikasi", "tugas_tambahan", "mapel")
+    ordering = ("urutan", "nama")
 
 
 @admin.register(Layanan)

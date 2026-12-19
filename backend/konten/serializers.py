@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Agenda, Berita, Layanan, Pengurus, Pesan, Profil, Tautan
+from .models import Agenda, Berita, Guru, Layanan, Pengurus, Pesan, Profil, Tautan
 
 BATAS_GAMBAR = 4 * 1024 * 1024  # 4 MB (batas request Vercel 4,5 MB)
 
@@ -22,6 +22,26 @@ class PengurusSerializer(serializers.ModelSerializer):
     class Meta:
         model = Pengurus
         fields = ["id", "nama", "jabatan", "periode", "foto", "urutan"]
+
+
+class GuruSerializer(serializers.ModelSerializer):
+    jenis_ptk_label = serializers.CharField(source="get_jenis_ptk_display", read_only=True)
+
+    class Meta:
+        model = Guru
+        fields = [
+            "id",
+            "nama",
+            "jenis_ptk",
+            "jenis_ptk_label",
+            "status_kepegawaian",
+            "jenjang_prodi",
+            "sertifikasi",
+            "tugas_tambahan",
+            "mapel",
+            "foto",
+            "urutan",
+        ]
 
 
 class LayananListSerializer(serializers.ModelSerializer):

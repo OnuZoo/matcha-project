@@ -85,6 +85,41 @@ class Pengurus(models.Model):
         return f"{self.nama} ({self.jabatan})"
 
 
+class Guru(models.Model):
+    class JenisPTK(models.TextChoices):
+        GURU = "guru", "Guru"
+        TENAGA_KEPENDIDIKAN = "tendik", "Tenaga Kependidikan"
+        KEPALA_SEKOLAH = "kepsek", "Kepala Sekolah"
+
+    nama = models.CharField(max_length=150)
+    jenis_ptk = models.CharField(
+        "jenis PTK",
+        max_length=20,
+        choices=JenisPTK.choices,
+        default=JenisPTK.GURU,
+    )
+    status_kepegawaian = models.CharField(
+        max_length=60,
+        default="GTY/PTY",
+        help_text="Mis. GTY/PTY atau Guru Honor Sekolah",
+    )
+    jenjang_prodi = models.CharField("jenjang / prodi", max_length=150, blank=True)
+    sertifikasi = models.CharField(max_length=120, blank=True)
+    tugas_tambahan = models.CharField(max_length=150, blank=True)
+    mapel = models.CharField("mata pelajaran", max_length=150, blank=True)
+    foto = models.ImageField(upload_to="guru/", blank=True)
+    urutan = models.PositiveIntegerField(default=0)
+    aktif = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["urutan", "nama"]
+        verbose_name = "guru / PTK"
+        verbose_name_plural = "guru / PTK"
+
+    def __str__(self):
+        return self.nama
+
+
 class Layanan(models.Model):
     nama = models.CharField(max_length=150)
     slug = models.SlugField(max_length=120, unique=True, blank=True)
