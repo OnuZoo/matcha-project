@@ -121,8 +121,20 @@ class Guru(models.Model):
 
 
 class Layanan(models.Model):
+    class Kategori(models.TextChoices):
+        UNGGULAN = "unggulan", "Program Unggulan"
+        BERMUTU = "bermutu", "Program BERMUTU"
+        KOMPETENSI = "kompetensi", "Capaian Kompetensi"
+        EKSTRAKURIKULER = "ekstrakurikuler", "Ekstrakurikuler"
+
     nama = models.CharField(max_length=150)
     slug = models.SlugField(max_length=120, unique=True, blank=True)
+    kategori = models.CharField(
+        max_length=24,
+        choices=Kategori.choices,
+        default=Kategori.UNGGULAN,
+        db_index=True,
+    )
     ringkasan = models.CharField(max_length=300)
     deskripsi = models.TextField()
     gambar = models.ImageField(upload_to="layanan/", blank=True)
@@ -140,6 +152,13 @@ class Layanan(models.Model):
         if not self.slug:
             self.slug = buat_slug_unik(self, self.nama)
         super().save(*args, **kwargs)
+
+
+class ProgramUnggulan(Layanan):
+    class Meta:
+        proxy = True
+        verbose_name = "program unggulan"
+        verbose_name_plural = "program unggulan"
 
 
 class BeritaQuerySet(models.QuerySet):
@@ -229,6 +248,7 @@ class Tautan(models.Model):
 
     def __str__(self):
         return self.nama
+
 
 class Prasarana(models.Model):
     class Kategori(models.TextChoices):

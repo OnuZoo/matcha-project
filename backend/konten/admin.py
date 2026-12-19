@@ -1,6 +1,17 @@
 from django.contrib import admin
 
-from .models import Agenda, Berita, Guru, Layanan, Pengurus, Pesan, Prasarana, Profil, Tautan
+from .models import (
+    Agenda,
+    Berita,
+    Guru,
+    Layanan,
+    Pengurus,
+    Pesan,
+    Prasarana,
+    Profil,
+    ProgramUnggulan,
+    Tautan,
+)
 
 admin.site.site_header = "Admin Website SMP Muhammadiyah 3 Sukolilo"
 admin.site.site_title = "Admin SMP Muhammadiyah 3 Sukolilo"
@@ -12,7 +23,7 @@ class ProfilAdmin(admin.ModelAdmin):
     list_display = ("nama", "nama_singkat", "jenis", "induk")
 
     def has_add_permission(self, request):
-        return not Profil.objects.exists()  # sudah ada satu → tombol tambah hilang
+        return not Profil.objects.exists()  # sudah ada satu -> tombol tambah hilang
 
     def has_delete_permission(self, request, obj=None):
         return False
@@ -47,10 +58,29 @@ class GuruAdmin(admin.ModelAdmin):
 
 @admin.register(Layanan)
 class LayananAdmin(admin.ModelAdmin):
+    list_display = ("nama", "kategori", "ringkasan", "urutan")
+    list_editable = ("kategori", "urutan")
+    list_filter = ("kategori",)
+    search_fields = ("nama", "ringkasan")
+    prepopulated_fields = {"slug": ("nama",)}
+    ordering = ("kategori", "urutan", "nama")
+
+
+@admin.register(ProgramUnggulan)
+class ProgramUnggulanAdmin(admin.ModelAdmin):
     list_display = ("nama", "ringkasan", "urutan")
     list_editable = ("urutan",)
     search_fields = ("nama", "ringkasan")
     prepopulated_fields = {"slug": ("nama",)}
+    fields = ("nama", "slug", "ringkasan", "deskripsi", "gambar", "urutan")
+    ordering = ("urutan", "nama")
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).filter(kategori=Layanan.Kategori.UNGGULAN)
+
+    def save_model(self, request, obj, form, change):
+        obj.kategori = Layanan.Kategori.UNGGULAN
+        super().save_model(request, obj, form, change)
 
 
 @admin.register(Berita)

@@ -34,6 +34,7 @@ class KelolaPagination(PageNumberPagination):
 
 # ---------- Publik (tanpa login, hanya baca) ----------
 
+
 class ProfilView(RetrieveAPIView):
     """Satu objek profil, bukan list."""
 
@@ -76,8 +77,14 @@ class PrasaranaViewSet(PublikViewSet):
 
 
 class LayananViewSet(PublikViewSet):
-    queryset = Layanan.objects.all()
     lookup_field = "slug"
+
+    def get_queryset(self):
+        qs = Layanan.objects.all().order_by("urutan", "nama")
+        kategori = self.request.query_params.get("kategori")
+        if kategori:
+            qs = qs.filter(kategori=kategori)
+        return qs
 
     def get_serializer_class(self):
         if self.action == "retrieve":
@@ -133,6 +140,7 @@ class PesanCreateView(CreateAPIView):
 
 
 # ---------- Kelola (khusus staf) ----------
+
 
 class BeritaKelolaViewSet(viewsets.ModelViewSet):
     """CRUD berita termasuk draf, dengan unggah gambar (multipart)."""

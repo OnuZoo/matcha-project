@@ -12,9 +12,21 @@ class ProfilSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profil
         fields = [
-            "nama", "nama_singkat", "jenis", "induk", "tagline", "tentang",
-            "sejarah", "visi", "misi", "alamat", "telepon", "email",
-            "jam_layanan", "gambar_utama", "angka_penting",
+            "nama",
+            "nama_singkat",
+            "jenis",
+            "induk",
+            "tagline",
+            "tentang",
+            "sejarah",
+            "visi",
+            "misi",
+            "alamat",
+            "telepon",
+            "email",
+            "jam_layanan",
+            "gambar_utama",
+            "angka_penting",
         ]
 
 
@@ -45,9 +57,20 @@ class GuruSerializer(serializers.ModelSerializer):
 
 
 class LayananListSerializer(serializers.ModelSerializer):
+    kategori_label = serializers.CharField(source="get_kategori_display", read_only=True)
+
     class Meta:
         model = Layanan
-        fields = ["id", "nama", "slug", "ringkasan", "gambar", "urutan"]
+        fields = [
+            "id",
+            "nama",
+            "slug",
+            "kategori",
+            "kategori_label",
+            "ringkasan",
+            "gambar",
+            "urutan",
+        ]
 
 
 class LayananDetailSerializer(LayananListSerializer):
@@ -72,8 +95,14 @@ class BeritaKelolaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Berita
         fields = [
-            "id", "judul", "slug", "ringkasan", "isi",
-            "gambar_sampul", "tanggal_terbit", "status",
+            "id",
+            "judul",
+            "slug",
+            "ringkasan",
+            "isi",
+            "gambar_sampul",
+            "tanggal_terbit",
+            "status",
         ]
         read_only_fields = ["slug"]
 
