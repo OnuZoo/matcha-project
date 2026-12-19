@@ -198,3 +198,42 @@
     padding-bottom: 14px;
   }
 }
+
+/* ---------- Pendidik & Tenaga Kependidikan ---------- */
+.guru-section {
+  margin-top: 2.75rem;
+}
+.guru-section .teks {
+  color: var(--muted);
+}
+.guru-tabel-wrap {
+  overflow-x: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.guru-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.guru-tabel th,
+.guru-tabel td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.guru-tabel th {
+  background: var(--green-900);
+  color: var(--white);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.guru-tabel tbody tr:hover {
+  background: var(--green-50);
+}
+.guru-tabel tr:last-child td {
+  border-bottom: none;
+}

@@ -13,10 +13,16 @@ export default function Profil() {
   useTitle('Profil')
   const profil = useFetch('/api/profil/')
   const pengurus = useFetch('/api/pengurus/')
+  const guru = useFetch('/api/guru/')
+
   const p = profil.data
   const kepala =
     pengurus.data?.find((x) => /kepala sekolah/i.test(x.jabatan) && !/wakil|waka/i.test(x.jabatan)) ??
     pengurus.data?.[0]
+
+  const daftarGuru = Array.isArray(guru.data) ? guru.data : (guru.data?.results ?? [])
+  const jumlahGty = daftarGuru.filter((g) => /gty|pty/i.test(g.status_kepegawaian)).length
+  const jumlahHonor = daftarGuru.filter((g) => /honor/i.test(g.status_kepegawaian)).length
 
   return (
     <>
@@ -30,7 +36,14 @@ export default function Profil() {
         <div className="container sambutan-grid">
           <Reveal variant="kiri" className="sambutan-foto">
             <div className="bingkai">
-              <div className="potret"><Gambar src={kepala?.foto} cadangan={contoh('orang', 0)} alt={kepala ? `Foto ${kepala.nama}` : 'Kepala sekolah'} loading="eager" /></div>
+              <div className="potret">
+                <Gambar
+                  src={kepala?.foto}
+                  cadangan={contoh('orang', 0)}
+                  alt={kepala ? `Foto ${kepala.nama}` : 'Kepala sekolah'}
+                  loading="eager"
+                />
+              </div>
             </div>
           </Reveal>
           <Reveal variant="kanan" className="sambutan-teks">
@@ -89,6 +102,49 @@ export default function Profil() {
             </aside>
           </div>
         )}
+
+        <section className="guru-section" aria-label="Data Pendidik dan Tenaga Kependidikan">
+          <Reveal>
+            <h2 className="sub-judul">Pendidik &amp; Tenaga Kependidikan</h2>
+            {guru.loading && <Memuat />}
+            {guru.error && <Galat error={guru.error} />}
+            {!guru.loading && !guru.error && daftarGuru.length > 0 && (
+              <>
+                <p className="teks prosa">
+                  Total {daftarGuru.length} PTK ({jumlahGty} GTY/PTY, {jumlahHonor} Guru Honor Sekolah).
+                </p>
+                <div className="guru-tabel-wrap">
+                  <table className="guru-tabel">
+                    <thead>
+                      <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Jenis</th>
+                        <th>Status</th>
+                        <th>Jenjang / Prodi</th>
+                        <th>Sertifikasi</th>
+                        <th>Tugas / Mapel</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {daftarGuru.map((g, idx) => (
+                        <tr key={g.id}>
+                          <td>{idx + 1}</td>
+                          <td><strong>{g.nama}</strong></td>
+                          <td>{g.jenis_ptk_label ?? g.jenis_ptk}</td>
+                          <td>{g.status_kepegawaian}</td>
+                          <td>{g.jenjang_prodi || '—'}</td>
+                          <td>{g.sertifikasi || '—'}</td>
+                          <td>{[g.tugas_tambahan, g.mapel].filter(Boolean).join(' · ') || '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </Reveal>
+        </section>
       </div>
     </>
   )
