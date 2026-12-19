@@ -10,6 +10,8 @@ import { contoh } from '../lib/gambar'
 import { pecahMisi } from '../lib/format'
 import './Profil.css'
 
+const BATAS_AWAL_SEMUA = 9
+
 const KATEGORI_FILTER = [
   { key: 'semua', label: 'Semua' },
   { key: 'pembelajaran', label: 'Pembelajaran' },
@@ -21,7 +23,9 @@ const KATEGORI_FILTER = [
 function formatAngka(val) {
   const num = Number(val)
   if (!Number.isFinite(num)) return String(val)
-  return Number.isInteger(num) ? String(num) : num.toLocaleString('id-ID', { maximumFractionDigits: 2 })
+  return Number.isInteger(num)
+    ? String(num)
+    : num.toLocaleString('id-ID', { maximumFractionDigits: 2 })
 }
 
 export default function Profil() {
@@ -33,6 +37,7 @@ export default function Profil() {
 
   const [kategoriAktif, setKategoriAktif] = useState('semua')
   const [modeTampilan, setModeTampilan] = useState('kartu')
+  const [tampilkanSemua, setTampilkanSemua] = useState(false)
 
   const p = profil.data
   const kepala =
@@ -76,6 +81,12 @@ export default function Profil() {
     if (kategoriAktif === 'semua') return daftarPrasarana
     return daftarPrasarana.filter((item) => item.kategori === kategoriAktif)
   }, [daftarPrasarana, kategoriAktif])
+
+  const pakaiBatasAwal = kategoriAktif === 'semua' && !tampilkanSemua
+  const prasaranaDitampilkan = pakaiBatasAwal
+    ? prasaranaTersaring.slice(0, BATAS_AWAL_SEMUA)
+    : prasaranaTersaring
+  const sisaPrasarana = Math.max(0, prasaranaTersaring.length - prasaranaDitampilkan.length)
 
   return (
     <>
@@ -283,7 +294,10 @@ export default function Profil() {
                         role="tab"
                         aria-selected={kategoriAktif === tab.key}
                         className={`filter-pill ${kategoriAktif === tab.key ? 'aktif' : ''}`}
-                        onClick={() => setKategoriAktif(tab.key)}
+                        onClick={() => {
+                          setKategoriAktif(tab.key)
+                          setTampilkanSemua(false)
+                        }}
                       >
                         {tab.label} <span>{count}</span>
                       </button>
@@ -293,7 +307,7 @@ export default function Profil() {
 
                 {modeTampilan === 'kartu' ? (
                   <div className="prasarana-grid">
-                    {prasaranaTersaring.map((item, idx) => {
+                    {prasaranaDitampilkan.map((item, idx) => {
                       const panjang = Number(item.panjang_m)
                       const lebar = Number(item.lebar_m)
                       const punyaUkuran = panjang > 0 && lebar > 0
@@ -305,7 +319,9 @@ export default function Profil() {
                             <span className="badge-kategori">
                               {item.kategori_label ?? item.kategori}
                             </span>
-                            <span className="nomor-ruang">#{String(item.urutan || idx + 1).padStart(2, '0')}</span>
+                            <span className="nomor-ruang">
+                              #{String(item.urutan || idx + 1).padStart(2, '0')}
+                            </span>
                           </div>
                           <h3>{item.nama}</h3>
                           <div className="dimensi-box">
@@ -348,7 +364,7 @@ export default function Profil() {
                         </tr>
                       </thead>
                       <tbody>
-                        {prasaranaTersaring.map((item, idx) => {
+                        {prasaranaDitampilkan.map((item, idx) => {
                           const panjang = Number(item.panjang_m)
                           const lebar = Number(item.lebar_m)
                           const punyaUkuran = panjang > 0 && lebar > 0
@@ -370,6 +386,23 @@ export default function Profil() {
                         })}
                       </tbody>
                     </table>
+                  </div>
+                )}
+
+                {kategoriAktif === 'semua' && prasaranaTersaring.length > BATAS_AWAL_SEMUA && (
+                  <div className="prasarana-aksi">
+                    <p className="prasarana-info">
+                      Menampilkan {prasaranaDitampilkan.length} dari {prasaranaTersaring.length} prasarana
+                    </p>
+                    <button
+                      type="button"
+                      className="btn-selengkapnya"
+                      onClick={() => setTampilkanSemua((prev) => !prev)}
+                    >
+                      {tampilkanSemua
+                        ? 'Tampilkan lebih ringkas'
+                        : `Lihat semua / Selengkapnya (+${sisaPrasarana} lainnya)`}
+                    </button>
                   </div>
                 )}
               </>
