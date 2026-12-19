@@ -157,8 +157,19 @@ export default function Beranda() {
         <section className="sect sect-gelap">
           <div className="container why-grid">
             <Reveal variant="kiri" className="why-foto">
-              <div className="utama"><Gambar src={null} cadangan={GAMBAR.kelas} alt="Suasana kelas" /></div>
-              <div className="kedua"><Gambar src={null} cadangan={contoh('berita', 1)} alt="" /></div>
+              <div className="utama">
+                <Gambar
+                  src="/img/kelas-1.jpg"
+                  cadangan={GAMBAR.kelas}
+                  alt="Suasana belajar di SMP Muhammadiyah 3 Sukolilo"
+                />
+              </div>
+              <div className="kedua"><Gambar
+                src="/img/kelas-2.jpg"
+                cadangan={contoh('berita', 1)}
+                alt="Kegiatan rapat SMP Muhammadiyah 3 Sukolilo"
+              />
+              </div>
               <div className="badge-tahun"><strong>{tahun}</strong><span>tahun mengabdi</span></div>
             </Reveal>
             <Reveal variant="kanan" className="why-teks">
@@ -248,7 +259,11 @@ export default function Beranda() {
               </Link>
             </Reveal>
             <Reveal variant="kanan" className="visi-visual">
-              <div className="bingkai"><Gambar src={null} cadangan={contoh('layanan', 0)} alt="" /></div>
+              <div className="bingkai"><Gambar
+                src="/img/visi.jpg"
+                cadangan={contoh('berita', 1)}
+                alt="Kegiatan siswa SMP Muhammadiyah 3 Sukolilo"
+              /></div>
               {p.angka_penting?.[0] && (
                 <div className="chip-statis a"><b>{p.angka_penting[0].nilai}</b><span>{p.angka_penting[0].label}</span></div>
               )}
