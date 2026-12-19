@@ -293,6 +293,20 @@
     display: none;
   }
 
+  .header-isi,
+  .header.terscroll .header-isi {
+    height: 4.1rem;
+  }
+
+  .logo-gambar,
+  .header.terscroll .logo-gambar {
+    height: 2rem;
+  }
+
+  .footer .logo-gambar {
+    height: 3.25rem;
+  }
+
   .menu-tombol {
     display: inline-flex;
   }
@@ -350,6 +364,17 @@
   }
 }
 
+@media (max-width: 36rem) {
+  .logo-gambar,
+  .header.terscroll .logo-gambar {
+    height: 1.75rem;
+  }
+
+  .footer .logo-gambar {
+    height: 2.75rem;
+  }
+}
+
 @media (min-width: 56.01rem) {
   .menu .menu-cta {
     display: none;
@@ -394,7 +419,6 @@
   }
 }
 
-
 .footer .brand {
   color: var(--white);
   height: auto;
@@ -412,6 +436,7 @@
 
 .sosial {
   display: flex;
+  justify-content: center;
   gap: 0.6rem;
   margin-top: 1.25rem;
 }
@@ -516,11 +541,74 @@
   .footer-grid> :first-child {
     grid-column: 1 / -1;
   }
+
+  /* Jelajah (2) dan Tautan (3) rata kiri di tablet/HP */
+  .footer-grid> :nth-child(2),
+  .footer-grid> :nth-child(3) {
+    padding-left: 0;
+    text-align: left;
+    justify-items: start;
+  }
+
+  .footer-grid> :nth-child(2) ul,
+  .footer-grid> :nth-child(3) ul {
+    justify-items: start;
+  }
+
+  /* Kontak (4) rata tengah seperti sosmed */
+  .footer-grid> :nth-child(4) {
+    grid-column: 1 / -1;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .footer-kontak {
+    justify-items: center;
+  }
+
+  .footer-kontak li {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer .sosial {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 36rem) {
   .footer-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+  }
+
+  .footer-grid> :first-child,
+  .footer-grid> :nth-child(4) {
+    grid-column: 1 / -1;
+  }
+
+  .footer-grid> :nth-child(2),
+  .footer-grid> :nth-child(3) {
+    width: 100%;
+  }
+
+  .footer-grid> :nth-child(4) {
+    width: 100%;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .footer-kontak {
+    justify-items: center;
+  }
+
+  .footer-kontak li {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer .sosial {
+    justify-content: center;
   }
 
   .footer-bawah {
