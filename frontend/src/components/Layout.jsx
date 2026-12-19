@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { SITE } from '../config'
 import { useFetch } from '../hooks/useFetch'
 import { potong } from '../lib/format'
-import { Ikon, Logo } from './Icons'
+import { Ikon } from './Icons'
 import './Layout.css'
 
 const MENU = [
@@ -17,12 +17,17 @@ const MENU = [
 
 function Brand({ onClick }) {
   return (
-    <Link to="/" className="brand" onClick={onClick} aria-label={`${SITE.nama} - Beranda`}>
-      <span className="logo"><Logo /></span>
-      <span className="brand-teks">
-        <span className="brand-nama">{SITE.singkat}</span>
-        <span className="brand-sub">{SITE.induk}</span>
-      </span>
+    <Link
+      to="/"
+      className="brand"
+      onClick={onClick}
+      aria-label={`${SITE.nama} - Beranda`}
+    >
+      <img
+        src="./img/logo.png"
+        alt={`Logo ${SITE.nama}`}
+        className="logo-gambar"
+      />
     </Link>
   )
 }
