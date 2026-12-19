@@ -90,6 +90,13 @@ const PATH = {
       <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
     </>
   ),
+  facebook: (
+    <path
+      d="M15 3h-3a5 5 0 0 0-5 5v3H4v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3V3z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
   tameng: (
     <>
       <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" />

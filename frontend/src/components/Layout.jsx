@@ -15,6 +15,14 @@ const MENU = [
   { to: '/kontak', label: 'Kontak' },
 ]
 
+const FACEBOOK_URL = 'https://www.facebook.com/smp.muhammadiyah.756'
+
+function buatMailto(email, namaSekolah) {
+  const subjek = encodeURIComponent(`Pertanyaan / Informasi - ${namaSekolah}`)
+  const isi = encodeURIComponent(`Assalamu'alaikum ${namaSekolah},\n\nSaya ingin menanyakan informasi mengenai:\n`)
+  return `mailto:${email}?subject=${subjek}&body=${isi}`
+}
+
 function Brand({ onClick }) {
   return (
     <Link
@@ -59,11 +67,15 @@ export default function Layout() {
   }, [])
 
   const p = profil.data
-  // Tautan Instagram tampil sebagai ikon, sisanya sebagai daftar teks.
+  // Tautan Instagram & Facebook tampil sebagai ikon di bagian Kontak, sisanya sebagai daftar teks.
   const adaIg = (t) => /instagram\.com/i.test(t.url)
+  const adaFb = (t) => /facebook\.com|fb\.com/i.test(t.url)
   const instagram = tautan.data?.find(adaIg)
-  const tautanLain = tautan.data?.filter((t) => !adaIg(t)) ?? []
+  const facebook = tautan.data?.find(adaFb)
+  const facebookUrl = facebook?.url || FACEBOOK_URL
+  const tautanLain = tautan.data?.filter((t) => !adaIg(t) && !adaFb(t)) ?? []
   const berikut = agenda.data?.[0]
+  const namaSekolah = p?.nama || SITE.nama
 
   return (
     <>
@@ -75,7 +87,7 @@ export default function Layout() {
           </div>
           <div className="topbar-kanan">
             {p?.email && (
-              <a href={`mailto:${p.email}`}><Ikon nama="surel" ukuran={13} /> {p.email}</a>
+              <a href={buatMailto(p.email, namaSekolah)}><Ikon nama="surel" ukuran={13} /> {p.email}</a>
             )}
             <Link to="/masuk"><Ikon nama="kunci" ukuran={13} /> Masuk pengurus</Link>
           </div>
@@ -120,7 +132,6 @@ export default function Layout() {
       </header>
 
       <main>
-        {/* key = pathname: animasi masuk diulang tiap pindah halaman */}
         <div key={pathname} className="halaman">
           <Outlet />
         </div>
@@ -131,14 +142,9 @@ export default function Layout() {
           <div className="footer-grid">
             <div>
               <Brand />
-              <p className="footer-tentang">{p?.tentang ? potong(p.tentang, 180) : SITE.nama}</p>
-              {instagram && (
-                <div className="sosial">
-                  <a href={instagram.url} target="_blank" rel="noreferrer" aria-label="Instagram sekolah" title="Buka Instagram">
-                    <Ikon nama="instagram" ukuran={20} />
-                  </a>
-                </div>
-              )}
+              <p className="footer-tentang">
+                {p?.tentang ? p.tentang.slice(0, 179).trimEnd() : SITE.nama}
+              </p>
             </div>
             <div>
               <h4>Jelajahi</h4>
@@ -163,10 +169,23 @@ export default function Layout() {
               <h4>Kontak</h4>
               <ul className="footer-kontak">
                 {p?.alamat && <li><Ikon nama="pin" ukuran={16} /><span>{p.alamat}</span></li>}
-                {p?.email && <li><Ikon nama="surel" ukuran={16} /><a href={`mailto:${p.email}`}>{p.email}</a></li>}
                 {p?.telepon && <li><Ikon nama="telp" ukuran={16} /><span>{p.telepon}</span></li>}
-                {p?.jam_layanan && <li><Ikon nama="jam" ukuran={16} /><span>{p.jam_layanan}</span></li>}
               </ul>
+              <div className="sosial">
+                {instagram && (
+                  <a href={instagram.url} target="_blank" rel="noreferrer" aria-label="Instagram sekolah" title="Buka Instagram">
+                    <Ikon nama="instagram" ukuran={20} />
+                  </a>
+                )}
+                {p?.email && (
+                  <a href={buatMailto(p.email, namaSekolah)} aria-label="Kirim email ke sekolah" title={`Kirim email ke ${p.email}`}>
+                    <Ikon nama="surel" ukuran={20} />
+                  </a>
+                )}
+                <a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook sekolah" title="Buka Facebook">
+                  <Ikon nama="facebook" ukuran={20} />
+                </a>
+              </div>
             </div>
           </div>
           <div className="footer-bawah">
