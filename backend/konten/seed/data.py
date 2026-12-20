@@ -10,6 +10,10 @@ Aturan (README Tugas 2):
 - Catat sumber tiap data di README repo (tabel data -> sumber -> tanggal).
 """
 
+from decimal import Decimal
+
+from konten.models import Guru, Prasarana
+
 PROFIL = {
     "nama": "SMP Muhammadiyah 3 Sukolilo",
     "nama_singkat": "SMP Muga Sukolilo",
@@ -46,7 +50,7 @@ PROFIL = {
     "telepon": "",  # kontak resmi sekolah, bukan HP pribadi
     "email": "smpmuhammadiyah3sukolilo@gmail.com",
     "jam_layanan": "belum tersedia",
-    "gambar_utama": "",  # mis. "hero.jpg"
+    "gambar_utama": "sekolah.jpg",
     "angka_penting": [  # tepat 3 item: (label, nilai)
         ("Total Peserta Didik", "69 Siswa"),
         ("Prestasi (Jun–Des 2026)", "22 Capaian"),
@@ -88,7 +92,7 @@ LAYANAN = [
             "melalui kultum, serta kebiasaan literasi membaca buku non-pelajaran atau tadarus "
             "yang dicatat dalam jurnal harian siswa."
         ),
-        "gambar": "",
+        "gambar": "layanan-1.jpg",
         "urutan": 1,
     },
     {
@@ -99,7 +103,7 @@ LAYANAN = [
             "pusat ilmu pengetahuan, maupun situs bersejarah, lalu mendokumentasikan data lapangan "
             "menjadi produk laporan kreatif."
         ),
-        "gambar": "",
+        "gambar": "layanan-2.jpg",
         "urutan": 2,
     },
     {
@@ -110,7 +114,7 @@ LAYANAN = [
             "karya tulis atau proyek inovasi yang merefleksikan praktik baik selama belajar di "
             "sekolah dan dipresentasikan di hadapan dewan penguji."
         ),
-        "gambar": "",
+        "gambar": "layanan-3.jpg",
         "urutan": 3,
     },
     {
@@ -121,7 +125,7 @@ LAYANAN = [
             "informasi, dan kemampuan bernalar kritis peserta didik agar hasilnya dapat "
             "ditindaklanjuti secara cepat dalam pembelajaran."
         ),
-        "gambar": "",
+        "gambar": "layanan-4.jpg",
         "urutan": 4,
     },
     {
@@ -132,7 +136,7 @@ LAYANAN = [
             "evaluasi akhir, sekaligus momentum penghargaan bagi lulusan berprestasi akademik "
             "maupun non-akademik."
         ),
-        "gambar": "",
+        "gambar": "layanan-5.jpg",
         "urutan": 5,
     },
     {
@@ -143,7 +147,7 @@ LAYANAN = [
             "yang melibatkan warga sekolah dan pihak eksternal melalui gelar karya, kompetisi bakat "
             "dan literasi, syiar Islami, unjuk kreasi teknologi, serta kegiatan sosial."
         ),
-        "gambar": "",
+        "gambar": "layanan-6.jpeg",
         "urutan": 6,
     },
 ]
@@ -219,4 +223,402 @@ TAUTAN = [
     {"nama": "PP Muhammadiyah", "url": "https://muhammadiyah.or.id", "urutan": 1},
     {"nama": "Email Sekolah", "url": "https://smp_muh3skl@yahoo.co.id", "urutan": 2},
     {"nama": "Instagram SMP Muhammadiyah 3 Sukolilo (@smpmuhammadiyah3sukolilo)", "url": "https://www.instagram.com/smpmuhammadiyah3sukolilo/", "urutan": 3},
+]
+
+
+# ---- Program unggulan (Layanan kategori 'unggulan') ----
+PROGRAM_UNGGULAN = [
+    {
+        "urutan": 1,
+        "gambar": "pu-1.jpg",
+        "nama": "Islamic Fullday School",
+        "ringkasan": (
+            "Pembinaan karakter Islami, ibadah berjamaah, dan pendampingan "
+            "belajar terpadu sepanjang hari sekolah."
+        ),
+        "deskripsi": (
+            "Program unggulan yang mengintegrasikan kegiatan akademik dengan "
+            "pembiasaan keislaman—termasuk sholat Dhuha, Dzuhur, dan Ashar "
+            "serta adab harian—dalam lingkungan sekolah penuh hari."
+        ),
+    },
+    {
+        "urutan": 2,
+        "gambar": "pu-2.jpg",
+        "nama": "Literasi 4 Bahasa (Indonesia, Jawa, Arab & Inggris)",
+        "ringkasan": (
+            "Penguatan kemampuan baca, tulis, dan komunikasi aktif dalam "
+            "Bahasa Indonesia, Jawa, Arab, dan Inggris."
+        ),
+        "deskripsi": (
+            "Program literasi multibahasa untuk membekali peserta didik agar "
+            "mampu berbahasa Indonesia, Jawa, Arab, dan Inggris dengan baik "
+            "sesuai konteks budaya, keislaman, dan akademik."
+        ),
+    },
+    {
+        "urutan": 3,
+        "gambar": "pu-3.jpg",
+        "nama": "Penerapan Pembelajaran Berbasis Project",
+        "ringkasan": (
+            "Pembelajaran aktif melalui proyek nyata, riset sederhana, dan "
+            "presentasi karya peserta didik."
+        ),
+        "deskripsi": (
+            "Mendorong penerapan pembelajaran konseptual ke dalam proyek "
+            "terapan, kolaborasi tim, serta pemecahan masalah yang terukur."
+        ),
+    },
+    {
+        "urutan": 4,
+        "gambar": "pu-4.jpg",
+        "nama": "Proses Pembelajaran Berbasis Aplikasi Digital (EDUMU)",
+        "ringkasan": (
+            "Integrasi platform digital EDUMU untuk materi, tugas, evaluasi, "
+            "dan pemantauan belajar."
+        ),
+        "deskripsi": (
+            "Memanfaatkan ekosistem aplikasi digital EDUMU guna mendukung "
+            "penguasaan ilmu dan teknologi, literasi digital, serta kelancaran "
+            "proses pembelajaran."
+        ),
+    },
+]
+
+
+# ---- Ekstrakurikuler (Layanan kategori 'ekstrakurikuler') ----
+EKSTRAKURIKULER = [
+    {
+        "urutan": 1,
+        "gambar": "ekstra-1.jpg",
+        "nama": "Hizbul Wathan (HW)",
+        "ringkasan": "Kepanduan Muhammadiyah untuk melatih kemandirian, disiplin, dan kepemimpinan.",
+        "deskripsi": (
+            "Kegiatan kepanduan khas Muhammadiyah yang membina ketangguhan fisik, "
+            "kerja sama tim, keterampilan lapangan, serta nilai keislaman."
+        ),
+    },
+    {
+        "urutan": 2,
+        "gambar": "ekstra-2.jpg",
+        "nama": "Tapak Suci Putra Muhammadiyah",
+        "ringkasan": "Seni bela diri Islami untuk membentuk fisik prima, adab, dan keberanian.",
+        "deskripsi": (
+            "Latihan bela diri berlandaskan iman dan akhlak mulia, meliputi teknik "
+            "dasar, kebugaran, dan persiapan kejuaraan pelajar."
+        ),
+    },
+    {
+        "urutan": 3,
+        "gambar": "ekstra-3.jpg",
+        "nama": "Drumben / Marching Band",
+        "ringkasan": "Pengembangan musikalitas, ritme, dan kekompakan tampil di acara sekolah.",
+        "deskripsi": (
+            "Membina koordinasi, pembacaan pola irama, dan kepercayaan diri siswa "
+            "melalui latihan ansambel perkusi serta parade."
+        ),
+    },
+    {
+        "urutan": 4,
+        "gambar": "ekstra-4.jpg",
+        "nama": "Tahfidz & Qiroah",
+        "ringkasan": "Pembinaan hafalan Al-Qur'an, tajwid, dan seni baca Al-Qur'an.",
+        "deskripsi": (
+            "Pendampingan bertahap untuk memperbaiki makhraj, menjaga murajaah, "
+            "dan menyiapkan peserta didik dalam lomba tilawah maupun tahfidz."
+        ),
+    },
+    {
+        "urutan": 5,
+        "gambar": "ekstra-5.jpg",
+        "nama": "Seni & Kreativitas Digital",
+        "ringkasan": "Eksplorasi desain, fotografi, konten edukatif, dan keterampilan multimedia.",
+        "deskripsi": (
+            "Ruang praktik bagi siswa untuk menuangkan ide visual, pembuatan poster, "
+            "dan dokumentasi kegiatan sekolah secara bertanggung jawab."
+        ),
+    },
+]
+
+
+# ---- Guru / PTK ----
+DATA_GURU = [
+    {
+        "urutan": 1,
+        "nama": "Triyono",
+        "jenis_ptk": Guru.JenisPTK.KEPALA_SEKOLAH,
+        "status_kepegawaian": "GTY/PTY",
+        "jenjang_prodi": "S1 · Matematika",
+        "sertifikasi": "Matematika",
+        "tugas_tambahan": "Kepala Sekolah",
+        "mapel": "",
+    },
+    {
+        "urutan": 2,
+        "nama": "Acik Rikha Afianti",
+        "jenis_ptk": Guru.JenisPTK.GURU,
+        "status_kepegawaian": "Guru Honor Sekolah",
+        "jenjang_prodi": "S1 · Bahasa Inggris",
+        "sertifikasi": "Bahasa Inggris",
+        "tugas_tambahan": "",
+        "mapel": "Bahasa Inggris",
+    },
+    {
+        "urutan": 3,
+        "nama": "Dwi Wahyu Kusmiarsih",
+        "jenis_ptk": Guru.JenisPTK.GURU,
+        "status_kepegawaian": "GTY/PTY",
+        "jenjang_prodi": "S1 · Biologi",
+        "sertifikasi": "Ilmu Pengetahuan Alam (IPA)",
+        "tugas_tambahan": "Wakil Kepala Sekolah",
+        "mapel": "Ilmu Pengetahuan Alam (IPA)",
+    },
+    {
+        "urutan": 4,
+        "nama": "Huning Sintya Dewi Tara",
+        "jenis_ptk": Guru.JenisPTK.GURU,
+        "status_kepegawaian": "GTY/PTY",
+        "jenjang_prodi": "S1 · Pendidikan Bahasa Inggris",
+        "sertifikasi": "",
+        "tugas_tambahan": "",
+        "mapel": "",
+    },
+    {
+        "urutan": 5,
+        "nama": "Lanang Gagah Pidhekso Nata Tama",
+        "jenis_ptk": Guru.JenisPTK.GURU,
+        "status_kepegawaian": "GTY/PTY",
+        "jenjang_prodi": "S1 · Bimbingan dan Konseling",
+        "sertifikasi": "",
+        "tugas_tambahan": "",
+        "mapel": "Bimbingan dan Konseling/Konselor (BP/BK)",
+    },
+    {
+        "urutan": 6,
+        "nama": "Merli Marlinten",
+        "jenis_ptk": Guru.JenisPTK.GURU,
+        "status_kepegawaian": "GTY/PTY",
+        "jenjang_prodi": "S1 · Pendidikan Bahasa dan Sastra Indonesia",
+        "sertifikasi": "",
+        "tugas_tambahan": "",
+        "mapel": "Bahasa Indonesia",
+    },
+    {
+        "urutan": 7,
+        "nama": "Riana Martiyani",
+        "jenis_ptk": Guru.JenisPTK.GURU,
+        "status_kepegawaian": "GTY/PTY",
+        "jenjang_prodi": "S1 · Pendidikan Matematika",
+        "sertifikasi": "",
+        "tugas_tambahan": "",
+        "mapel": "",
+    },
+    {
+        "urutan": 8,
+        "nama": "SRI HARYATI",
+        "jenis_ptk": Guru.JenisPTK.GURU,
+        "status_kepegawaian": "GTY/PTY",
+        "jenjang_prodi": "S1 · Pendidikan Kewarganegaraan (PKn)",
+        "sertifikasi": "Ilmu Pengetahuan Sosial (IPS)",
+        "tugas_tambahan": "Kepala Perpustakaan",
+        "mapel": "Ilmu Pengetahuan Sosial (IPS)",
+    },
+    {
+        "urutan": 9,
+        "nama": "Sri Puah Agrusini",
+        "jenis_ptk": Guru.JenisPTK.GURU,
+        "status_kepegawaian": "GTY/PTY",
+        "jenjang_prodi": "S1 · Pendidikan Pancasila dan Kewarganegaraan",
+        "sertifikasi": "",
+        "tugas_tambahan": "",
+        "mapel": "Pendidikan Pancasila",
+    },
+    {
+        "urutan": 10,
+        "nama": "Sarah Kurniawati",
+        "jenis_ptk": Guru.JenisPTK.TENAGA_KEPENDIDIKAN,
+        "status_kepegawaian": "GTY/PTY",
+        "jenjang_prodi": "SMA/sederajat · Lainnya",
+        "sertifikasi": "",
+        "tugas_tambahan": "Bendahara BOS/BOP",
+        "mapel": "",
+    },
+    {
+        "urutan": 11,
+        "nama": "Sulistiyowati",
+        "jenis_ptk": Guru.JenisPTK.TENAGA_KEPENDIDIKAN,
+        "status_kepegawaian": "GTY/PTY",
+        "jenjang_prodi": "SMA/sederajat · Lainnya",
+        "sertifikasi": "",
+        "tugas_tambahan": "",
+        "mapel": "",
+    },
+    {
+        "urutan": 12,
+        "nama": "Suparman",
+        "jenis_ptk": Guru.JenisPTK.TENAGA_KEPENDIDIKAN,
+        "status_kepegawaian": "GTY/PTY",
+        "jenjang_prodi": "Paket C · Lainnya",
+        "sertifikasi": "",
+        "tugas_tambahan": "Penjaga Sekolah",
+        "mapel": "",
+    },
+]
+
+
+# ---- Prasarana ----
+DATA_PRASARANA = [
+    {
+        "urutan": 1,
+        "nama": "Gudang",
+        "kategori": Prasarana.Kategori.ADMINISTRASI,
+        "panjang_m": Decimal("7.00"),
+        "lebar_m": Decimal("4.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 2,
+        "nama": "Kamar Mandi/WC Guru",
+        "kategori": Prasarana.Kategori.SANITASI,
+        "panjang_m": Decimal("7.00"),
+        "lebar_m": Decimal("3.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 3,
+        "nama": "Kamar Mandi/WC Siswa",
+        "kategori": Prasarana.Kategori.SANITASI,
+        "panjang_m": Decimal("9.00"),
+        "lebar_m": Decimal("3.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 4,
+        "nama": "Ruang BP/BK",
+        "kategori": Prasarana.Kategori.ADMINISTRASI,
+        "panjang_m": Decimal("7.00"),
+        "lebar_m": Decimal("3.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 5,
+        "nama": "Ruang Guru",
+        "kategori": Prasarana.Kategori.ADMINISTRASI,
+        "panjang_m": Decimal("8.00"),
+        "lebar_m": Decimal("7.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 6,
+        "nama": "Ruang Kelas 7",
+        "kategori": Prasarana.Kategori.PEMBELAJARAN,
+        "panjang_m": Decimal("9.00"),
+        "lebar_m": Decimal("8.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 7,
+        "nama": "Ruang Kelas 8",
+        "kategori": Prasarana.Kategori.PEMBELAJARAN,
+        "panjang_m": Decimal("7.00"),
+        "lebar_m": Decimal("7.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 8,
+        "nama": "Ruang Kelas 9",
+        "kategori": Prasarana.Kategori.PEMBELAJARAN,
+        "panjang_m": Decimal("7.00"),
+        "lebar_m": Decimal("7.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 9,
+        "nama": "Ruang Kepala Sekolah",
+        "kategori": Prasarana.Kategori.ADMINISTRASI,
+        "panjang_m": Decimal("8.00"),
+        "lebar_m": Decimal("3.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 10,
+        "nama": "Ruang Lab. Bahasa",
+        "kategori": Prasarana.Kategori.LAB_PERPUS,
+        "panjang_m": Decimal("9.00"),
+        "lebar_m": Decimal("8.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 11,
+        "nama": "Ruang Lab. IPA",
+        "kategori": Prasarana.Kategori.LAB_PERPUS,
+        "panjang_m": Decimal("16.00"),
+        "lebar_m": Decimal("8.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 12,
+        "nama": "Ruang Perpustakaan",
+        "kategori": Prasarana.Kategori.LAB_PERPUS,
+        "panjang_m": Decimal("18.00"),
+        "lebar_m": Decimal("8.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 13,
+        "nama": "Ruang Serba Guna",
+        "kategori": Prasarana.Kategori.ADMINISTRASI,
+        "panjang_m": Decimal("16.00"),
+        "lebar_m": Decimal("8.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 14,
+        "nama": "Ruang Tata Usaha",
+        "kategori": Prasarana.Kategori.ADMINISTRASI,
+        "panjang_m": Decimal("9.00"),
+        "lebar_m": Decimal("8.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 15,
+        "nama": "Toilet laki-laki",
+        "kategori": Prasarana.Kategori.SANITASI,
+        "panjang_m": Decimal("4.50"),
+        "lebar_m": Decimal("3.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
+    {
+        "urutan": 16,
+        "nama": "Toilet Perempuan (Pendataan 0)",
+        "kategori": Prasarana.Kategori.SANITASI,
+        "panjang_m": None,
+        "lebar_m": None,
+        "kondisi": "",
+        "keterangan": "Belum terisi ukuran di Dapodik (0 x 0)",
+    },
+    {
+        "urutan": 17,
+        "nama": "Toilet Perempuan",
+        "kategori": Prasarana.Kategori.SANITASI,
+        "panjang_m": Decimal("4.50"),
+        "lebar_m": Decimal("3.00"),
+        "kondisi": "Baik",
+        "keterangan": "",
+    },
 ]

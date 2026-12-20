@@ -3,12 +3,12 @@ from pathlib import Path
 
 from django.core.exceptions import ValidationError
 from django.core.files import File
-from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.text import slugify
 
-from konten.models import Agenda, Berita, Layanan, Pengurus, Profil, Tautan
+from konten.models import Agenda, Berita, Guru, Layanan, Pengurus, Prasarana, Profil, Tautan
 from konten.seed import data
 
 GAMBAR_DEFAULT = Path(__file__).resolve().parents[2] / "seed" / "gambar"
@@ -38,7 +38,9 @@ def cari_placeholder(nilai, jejak=""):
 
 class Command(BaseCommand):
     help = (
-        "Isi database dengan data riil dari konten/seed/data.py beserta seed pendukung. "
+        "Isi database dengan seluruh data riil dari konten/seed/data.py "
+        "(profil, pengurus, layanan, program unggulan, ekstrakurikuler, guru, prasarana, "
+        "berita, agenda, tautan) beserta fotonya dari konten/seed/gambar/. "
         "Aman dijalankan berulang (tidak menggandakan data)."
     )
 
@@ -47,11 +49,6 @@ class Command(BaseCommand):
             "--gambar-dir",
             default=str(GAMBAR_DEFAULT),
             help="Folder berisi file gambar yang disebut di data.py.",
-        )
-        parser.add_argument(
-            "--skip-extra",
-            action="store_true",
-            help="Lewati eksekusi command seed_* terpisah (program unggulan, ekstrakurikuler, guru, prasarana).",
         )
 
     def handle(self, *args, **opsi):
@@ -76,9 +73,10 @@ class Command(BaseCommand):
             self.seed_berita()
             self.seed_agenda()
             self.seed_daftar("tautan", Tautan, data.TAUTAN, ("url",), None)
-
-            if not opsi["skip_extra"]:
-                self.jalankan_seed_tambahan()
+            self.seed_program_unggulan()
+            self.seed_ekstrakurikuler()
+            self.seed_guru()
+            self.seed_prasarana()
 
         if self.peringatan_gambar:
             self.stdout.write(
@@ -95,20 +93,6 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS("seed_data selesai."))
 
     # ---- pembantu ----
-
-    def jalankan_seed_tambahan(self):
-        """Jalankan command seed terpisah jika tersedia di project."""
-        commands_dir = Path(__file__).resolve().parent
-        daftar_tambahan = [
-            "seed_program_unggulan",
-            "seed_ekstrakurikuler",
-            "seed_guru",
-            "seed_prasarana",
-        ]
-        for nama_cmd in daftar_tambahan:
-            if (commands_dir / f"{nama_cmd}.py").is_file():
-                self.stdout.write(f"Menjalankan {nama_cmd}...")
-                call_command(nama_cmd)
 
     def validasi(self, Model, nilai, label):
         try:
@@ -188,3 +172,45 @@ class Command(BaseCommand):
             dibuat += baru
             diubah += not baru
         self.laporan("agenda", dibuat, diubah)
+
+    def seed_layanan_kategori(self, label, daftar, kategori, slug_cadangan):
+        for item in daftar:
+            slug_dasar = slugify(item["nama"])[:120] or slug_cadangan
+            obj = Layanan.objects.filter(slug=slug_dasar).first()
+            if obj is None:
+                obj = Layanan(slug=slug_dasar)
+
+            obj.nama = item["nama"]
+            obj.kategori = kategori
+            obj.ringkasan = item["ringkasan"]
+            obj.deskripsi = item["deskripsi"]
+            obj.urutan = item["urutan"]
+            obj.save()
+            self.pasang_gambar(obj, "gambar", item.get("gambar", ""))
+        self.stdout.write(self.style.SUCCESS(f"Sinkron {len(daftar)} {label}."))
+
+    def seed_program_unggulan(self):
+        self.seed_layanan_kategori(
+            "Program Unggulan", data.PROGRAM_UNGGULAN, Layanan.Kategori.UNGGULAN, "program-unggulan"
+        )
+
+    def seed_ekstrakurikuler(self):
+        self.seed_layanan_kategori(
+            "Ekstrakurikuler", data.EKSTRAKURIKULER, Layanan.Kategori.EKSTRAKURIKULER, "ekstrakurikuler"
+        )
+
+    def seed_guru(self):
+        for item in data.DATA_GURU:
+            Guru.objects.update_or_create(
+                nama=item["nama"],
+                defaults={**item, "aktif": True},
+            )
+        self.stdout.write(self.style.SUCCESS(f"Sinkron {len(data.DATA_GURU)} data Guru/PTK."))
+
+    def seed_prasarana(self):
+        for item in data.DATA_PRASARANA:
+            Prasarana.objects.update_or_create(
+                nama=item["nama"],
+                defaults={**item, "aktif": True},
+            )
+        self.stdout.write(self.style.SUCCESS(f"Sinkron {len(data.DATA_PRASARANA)} data Prasarana."))
