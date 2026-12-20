@@ -8,6 +8,7 @@ import { useFetch } from '../hooks/useFetch'
 import { useTitle } from '../hooks/useTitle'
 import { contoh } from '../lib/gambar'
 import { pecahMisi } from '../lib/format'
+import { urlMedia } from '../lib/media'
 import './Profil.css'
 
 const BATAS_AWAL_SEMUA = 9
@@ -40,9 +41,13 @@ export default function Profil() {
   const [tampilkanSemua, setTampilkanSemua] = useState(false)
 
   const p = profil.data
+  const daftarPengurus = Array.isArray(pengurus.data)
+    ? pengurus.data
+    : (pengurus.data?.results ?? [])
   const kepala =
-    pengurus.data?.find((x) => /kepala sekolah/i.test(x.jabatan) && !/wakil|waka/i.test(x.jabatan)) ??
-    pengurus.data?.[0]
+    daftarPengurus.find(
+      (x) => /kepala sekolah/i.test(x.jabatan) && !/wakil|waka/i.test(x.jabatan)
+    ) ?? daftarPengurus[0]
 
   const daftarGuru = Array.isArray(guru.data) ? guru.data : (guru.data?.results ?? [])
   const jumlahGty = daftarGuru.filter((g) => /gty|pty/i.test(g.status_kepegawaian)).length
@@ -51,6 +56,25 @@ export default function Profil() {
   const daftarPrasarana = Array.isArray(prasarana.data)
     ? prasarana.data
     : (prasarana.data?.results ?? [])
+
+  const daftarMisi = useMemo(() => {
+    if (Array.isArray(p?.misi)) return p.misi
+    if (typeof p?.misi === 'string') {
+      return p.misi
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+    }
+    return []
+  }, [p?.misi])
+
+  const jamBaris = useMemo(() => {
+    if (!p?.jam_layanan) return []
+    return p.jam_layanan
+      .split(/\s*\|\s*|\r?\n|(?<!(?:–|-|s\.?d\.?|s\/d)\s*)(?=\b(?:Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)\s*:)/i)
+      .map((s) => s.trim())
+      .filter(Boolean)
+  }, [p?.jam_layanan])
 
   const ringkasanPrasarana = useMemo(() => {
     let totalLuas = 0
@@ -102,7 +126,7 @@ export default function Profil() {
             <div className="bingkai">
               <div className="potret">
                 <Gambar
-                  src={kepala?.foto}
+                  src={urlMedia(kepala?.foto, GAMBAR.kepala ?? contoh('orang', 0))}
                   cadangan={contoh('orang', 0)}
                   alt={kepala ? `Foto ${kepala.nama}` : 'Kepala sekolah'}
                   loading="eager"
@@ -130,53 +154,63 @@ export default function Profil() {
         {p && (
           <div className="profil-grid">
             <div>
-              <Reveal>
-                <h2 className="sub-judul">Tentang</h2>
-                <p className="teks prosa">{p.tentang}</p>
-              </Reveal>
-              <Reveal>
-                <h2 className="sub-judul">Sejarah</h2>
-                <p className="teks prosa">{p.sejarah}</p>
-              </Reveal>
-              <Reveal>
-                <h2 className="sub-judul">Misi</h2>
-                <ol className="misi-list">
-                  {p.misi.map((m, i) => {
-                    const x = pecahMisi(m)
-                    return (
-                      <li key={i}>
-                        <strong>{x.judul}{x.dimensi && <span className="kecil"> · {x.dimensi}</span>}</strong>
-                        {x.uraian}
-                      </li>
-                    )
-                  })}
-                </ol>
-              </Reveal>
+              {p.tentang && (
+                <Reveal>
+                  <h2 className="sub-judul">Tentang</h2>
+                  <p className="teks prosa">{p.tentang}</p>
+                </Reveal>
+              )}
+              {p.sejarah && (
+                <Reveal>
+                  <h2 className="sub-judul">Sejarah</h2>
+                  <p className="teks prosa">{p.sejarah}</p>
+                </Reveal>
+              )}
+              {daftarMisi.length > 0 && (
+                <Reveal>
+                  <h2 className="sub-judul">Misi</h2>
+                  <ol className="misi-list">
+                    {daftarMisi.map((m, i) => {
+                      const x = pecahMisi(m)
+                      return (
+                        <li key={i}>
+                          <strong>
+                            {x.judul}
+                            {x.dimensi && <span className="kecil"> · {x.dimensi}</span>}
+                          </strong>
+                          {x.uraian}
+                        </li>
+                      )
+                    })}
+                  </ol>
+                </Reveal>
+              )}
             </div>
             <aside>
               <Reveal variant="kanan">
                 <div className="foto-profil">
-                  <Gambar src={p.gambar_utama} cadangan={GAMBAR.kelas} alt="" />
+                  <Gambar
+                    src={urlMedia(p.gambar_utama, GAMBAR.kelas)}
+                    cadangan={GAMBAR.kelas}
+                    alt={`Foto ${p.nama ?? 'profil sekolah'}`}
+                  />
                 </div>
-                <div className="kartu-visi">
-                  <h3>Visi</h3>
-                  <p>{p.visi}</p>
-                </div>
-                {p.jam_layanan && (
+                {p.visi && (
+                  <div className="kartu-visi">
+                    <h3>Visi</h3>
+                    <p>{p.visi}</p>
+                  </div>
+                )}
+                {jamBaris.length > 0 && (
                   <div className="kartu-jam">
                     <h3>Jam Operasional</h3>
                     <div className="jam-baris">
-                      {p.jam_layanan
-                        .split(/\s*\|\s*|\r?\n|(?<!(?:–|-|s\.?d\.?|s\/d)\s*)(?=\b(?:Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)\s*:)/i)
-                        .map((s) => s.trim())
-                        .filter(Boolean)
-                        .map((baris, i) => (
-                          <p key={i}>{baris}</p>
-                        ))}
+                      {jamBaris.map((baris, i) => (
+                        <p key={i}>{baris}</p>
+                      ))}
                     </div>
                   </div>
                 )}
-
               </Reveal>
             </aside>
           </div>

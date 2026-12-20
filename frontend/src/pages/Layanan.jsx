@@ -9,6 +9,7 @@ import { GAMBAR } from '../config'
 import { useFetch } from '../hooks/useFetch'
 import { useTitle } from '../hooks/useTitle'
 import { contoh } from '../lib/gambar'
+import { urlMedia } from '../lib/media'
 import './Layanan.css'
 
 function ekstrakList(payload) {
@@ -174,31 +175,34 @@ export default function Layanan() {
                 </div>
 
                 <div className="ekskul-grid">
-                  {kelompok.ekstrakurikuler.map((item, idx) => (
-                    <article
-                      key={item.id ?? item.slug ?? idx}
-                      className="ekskul-kartu"
-                      title={`${item.nama} — ${item.ringkasan}`}
-                    >
-                      <div className="ekskul-media">
-                        <Gambar
-                          src={item.gambar}
-                          cadangan={contoh('layanan', idx) ?? GAMBAR.kelas}
-                          alt={item.nama}
-                        />
-                        <span className="ekskul-badge">Ekstrakurikuler</span>
-                      </div>
-                      <div className="ekskul-body">
-                        <h3>{item.nama}</h3>
-                        <p>{item.ringkasan}</p>
-                        {item.slug && (
-                          <Link to={`/layanan/${item.slug}`} className="ekskul-link">
-                            Lihat kegiatan →
-                          </Link>
-                        )}
-                      </div>
-                    </article>
-                  ))}
+                  {kelompok.ekstrakurikuler.map((item, idx) => {
+                    const cadangan = contoh('layanan', idx) ?? GAMBAR.kelas
+                    return (
+                      <article
+                        key={item.id ?? item.slug ?? idx}
+                        className="ekskul-kartu"
+                        title={`${item.nama} — ${item.ringkasan}`}
+                      >
+                        <div className="ekskul-media">
+                          <Gambar
+                            src={urlMedia(item.gambar, cadangan)}
+                            cadangan={cadangan}
+                            alt={item.nama}
+                          />
+                          <span className="ekskul-badge">Ekstrakurikuler</span>
+                        </div>
+                        <div className="ekskul-body">
+                          <h3>{item.nama}</h3>
+                          <p>{item.ringkasan}</p>
+                          {item.slug && (
+                            <Link to={`/layanan/${item.slug}`} className="ekskul-link">
+                              Lihat kegiatan →
+                            </Link>
+                          )}
+                        </div>
+                      </article>
+                    )
+                  })}
                 </div>
               </section>
             )}

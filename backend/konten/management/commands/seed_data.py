@@ -3,6 +3,7 @@ from pathlib import Path
 
 from django.core.exceptions import ValidationError
 from django.core.files import File
+from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
@@ -37,42 +38,79 @@ def cari_placeholder(nilai, jejak=""):
 
 class Command(BaseCommand):
     help = (
-        "Isi database dengan data riil dari konten/seed/data.py. "
+        "Isi database dengan data riil dari konten/seed/data.py beserta seed pendukung. "
         "Aman dijalankan berulang (tidak menggandakan data)."
     )
 
     def add_arguments(self, parser):
         parser.add_argument(
-            "--gambar-dir", default=str(GAMBAR_DEFAULT),
+            "--gambar-dir",
+            default=str(GAMBAR_DEFAULT),
             help="Folder berisi file gambar yang disebut di data.py.",
+        )
+        parser.add_argument(
+            "--skip-extra",
+            action="store_true",
+            help="Lewati eksekusi command seed_* terpisah (program unggulan, ekstrakurikuler, guru, prasarana).",
         )
 
     def handle(self, *args, **opsi):
         self.gambar_dir = Path(opsi["gambar_dir"])
         self.peringatan_gambar = 0
 
-        sisa = cari_placeholder(
-            {"PROFIL": data.PROFIL, "PENGURUS": data.PENGURUS, "LAYANAN": data.LAYANAN,
-             "BERITA": data.BERITA, "AGENDA": data.AGENDA, "TAUTAN": data.TAUTAN}
+        paket_data = {
+            k: getattr(data, k)
+            for k in ("PROFIL", "PENGURUS", "LAYANAN", "BERITA", "AGENDA", "TAUTAN")
+            if hasattr(data, k)
+        }
+        sisa = cari_placeholder(paket_data)
+
+        kunci_layanan = (
+            ("kategori", "nama")
+            if any(f.name == "kategori" for f in Layanan._meta.fields)
+            else ("nama",)
         )
 
         with transaction.atomic():  # gagal di tengah -> tidak ada data setengah jadi
             self.seed_profil()
             self.seed_daftar("pengurus", Pengurus, data.PENGURUS, ("nama", "jabatan", "periode"), "foto")
-            self.seed_daftar("layanan", Layanan, data.LAYANAN, ("nama",), "gambar")
+            self.seed_daftar("layanan", Layanan, data.LAYANAN, kunci_layanan, "gambar")
             self.seed_berita()
             self.seed_agenda()
             self.seed_daftar("tautan", Tautan, data.TAUTAN, ("url",), None)
 
+            if not opsi["skip_extra"]:
+                self.jalankan_seed_tambahan()
+
         if self.peringatan_gambar:
-            self.stdout.write(self.style.WARNING(f"{self.peringatan_gambar} file gambar tidak ditemukan di {self.gambar_dir}"))
+            self.stdout.write(
+                self.style.WARNING(
+                    f"{self.peringatan_gambar} file gambar tidak ditemukan di {self.gambar_dir}"
+                )
+            )
         if sisa:
-            self.stdout.write(self.style.WARNING(
-                f"{len(sisa)} nilai masih berawalan 'ISI:' (belum diganti), mis.: {', '.join(sisa[:3])}"
-            ))
+            self.stdout.write(
+                self.style.WARNING(
+                    f"{len(sisa)} nilai masih berawalan 'ISI:' (belum diganti), mis.: {', '.join(sisa[:3])}"
+                )
+            )
         self.stdout.write(self.style.SUCCESS("seed_data selesai."))
 
     # ---- pembantu ----
+
+    def jalankan_seed_tambahan(self):
+        """Jalankan command seed terpisah jika tersedia di project."""
+        commands_dir = Path(__file__).resolve().parent
+        daftar_tambahan = [
+            "seed_program_unggulan",
+            "seed_ekstrakurikuler",
+            "seed_guru",
+            "seed_prasarana",
+        ]
+        for nama_cmd in daftar_tambahan:
+            if (commands_dir / f"{nama_cmd}.py").is_file():
+                self.stdout.write(f"Menjalankan {nama_cmd}...")
+                call_command(nama_cmd)
 
     def validasi(self, Model, nilai, label):
         try:
@@ -118,8 +156,8 @@ class Command(BaseCommand):
             item = dict(item)
             gambar = item.pop(field_gambar, "") if field_gambar else ""
             self.validasi(Model, item, f"{nama} {item}")
-            cari = {k: item[k] for k in kunci}
-            isi = {k: v for k, v in item.items() if k not in kunci}
+            cari = {k: item[k] for k in kunci if k in item}
+            isi = {k: v for k, v in item.items() if k not in cari}
             obj, baru = Model.objects.update_or_create(**cari, defaults=isi)
             if field_gambar:
                 self.pasang_gambar(obj, field_gambar, gambar)
