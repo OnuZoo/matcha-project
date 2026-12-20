@@ -1,6 +1,17 @@
+from pathlib import Path
+
+from django.conf import settings
+from django.core.files.storage import FileSystemStorage
 from django.db import models
 from django.utils import timezone
 from django.utils.text import slugify
+
+SEED_GAMBAR_DIR = Path(settings.BASE_DIR) / "konten" / "seed" / "gambar"
+
+seed_gambar_storage = FileSystemStorage(
+    location=SEED_GAMBAR_DIR,
+    base_url="/media/",
+)
 
 
 def buat_slug_unik(instance, sumber, panjang=120):
@@ -37,7 +48,11 @@ class Profil(models.Model):
     telepon = models.CharField(max_length=30, blank=True)
     email = models.EmailField(blank=True)
     jam_layanan = models.CharField(max_length=200, blank=True)
-    gambar_utama = models.ImageField(upload_to="profil/", blank=True)
+    gambar_utama = models.ImageField(
+        storage=seed_gambar_storage,
+        upload_to="profil/",
+        blank=True,
+    )
 
     angka1_label = models.CharField(max_length=60)
     angka1_nilai = models.CharField(max_length=30)
@@ -74,7 +89,11 @@ class Pengurus(models.Model):
     nama = models.CharField(max_length=150)
     jabatan = models.CharField(max_length=150)
     periode = models.CharField(max_length=20, help_text="Mis. 2022–2027")
-    foto = models.ImageField(upload_to="pengurus/", blank=True)
+    foto = models.ImageField(
+        storage=seed_gambar_storage,
+        upload_to="pengurus/",
+        blank=True,
+    )
     urutan = models.PositiveIntegerField(default=0)
 
     class Meta:
@@ -107,7 +126,11 @@ class Guru(models.Model):
     sertifikasi = models.CharField(max_length=120, blank=True)
     tugas_tambahan = models.CharField(max_length=150, blank=True)
     mapel = models.CharField("mata pelajaran", max_length=150, blank=True)
-    foto = models.ImageField(upload_to="guru/", blank=True)
+    foto = models.ImageField(
+        storage=seed_gambar_storage,
+        upload_to="guru/",
+        blank=True,
+    )
     urutan = models.PositiveIntegerField(default=0)
     aktif = models.BooleanField(default=True)
 
@@ -137,7 +160,11 @@ class Layanan(models.Model):
     )
     ringkasan = models.CharField(max_length=300)
     deskripsi = models.TextField()
-    gambar = models.ImageField(upload_to="layanan/", blank=True)
+    gambar = models.ImageField(
+        storage=seed_gambar_storage,
+        upload_to="layanan/",
+        blank=True,
+    )
     urutan = models.PositiveIntegerField(default=0)
 
     class Meta:
@@ -183,7 +210,11 @@ class Berita(models.Model):
     slug = models.SlugField(max_length=120, unique=True, blank=True)
     ringkasan = models.CharField(max_length=300)
     isi = models.TextField()
-    gambar_sampul = models.ImageField(upload_to="berita/", blank=True)
+    gambar_sampul = models.ImageField(
+        storage=seed_gambar_storage,
+        upload_to="berita/",
+        blank=True,
+    )
     tanggal_terbit = models.DateTimeField(default=timezone.now)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAF)
 

@@ -65,11 +65,9 @@ class Command(BaseCommand):
         }
         sisa = cari_placeholder(paket_data)
 
-        kunci_layanan = (
-            ("kategori", "nama")
-            if any(f.name == "kategori" for f in Layanan._meta.fields)
-            else ("nama",)
-        )
+        # Pakai ('nama',) agar jika kategori item di data.LAYANAN berubah (mis. unggulan -> bermutu),
+        # record lama ikut ter-update alih-alih membuat entri ganda.
+        kunci_layanan = ("nama",)
 
         with transaction.atomic():  # gagal di tengah -> tidak ada data setengah jadi
             self.seed_profil()

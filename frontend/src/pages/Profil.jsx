@@ -3,7 +3,7 @@ import Gambar from '../components/Gambar'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import { Galat, Memuat } from '../components/Status'
-import { GAMBAR, SAMBUTAN } from '../config'
+import { API_BASE, GAMBAR, SAMBUTAN } from '../config'
 import { useFetch } from '../hooks/useFetch'
 import { useTitle } from '../hooks/useTitle'
 import { contoh } from '../lib/gambar'
@@ -27,6 +27,33 @@ function formatAngka(val) {
   return Number.isInteger(num)
     ? String(num)
     : num.toLocaleString('id-ID', { maximumFractionDigits: 2 })
+}
+
+function normalisasiPathMedia(nilai, cadangan = '') {
+  if (!nilai) return cadangan
+  const raw = String(nilai).trim()
+  if (!raw) return cadangan
+
+  if (/^https?:\/\//i.test(raw)) return raw
+
+  const normalized = raw.startsWith('/')
+    ? raw
+    : raw.startsWith('media/')
+      ? `/${raw}`
+      : `/media/${raw}`
+
+  const hasil = urlMedia(normalized, cadangan)
+  if (hasil) return hasil
+
+  const base = String(API_BASE ?? '').replace(/\/+$/, '')
+  return base ? `${base}${normalized}` : normalized
+}
+
+function denganCacheBust(url, penanda) {
+  if (!url || !penanda) return url
+  if (/^(data:|blob:)/i.test(url)) return url
+  const sep = url.includes('?') ? '&' : '?'
+  return `${url}${sep}v=${encodeURIComponent(String(penanda))}`
 }
 
 export default function Profil() {
@@ -112,6 +139,19 @@ export default function Profil() {
     : prasaranaTersaring
   const sisaPrasarana = Math.max(0, prasaranaTersaring.length - prasaranaDitampilkan.length)
 
+  const rawFotoKepala = kepala?.foto || kepala?.gambar || ''
+  const srcFotoKepala = denganCacheBust(
+    normalisasiPathMedia(rawFotoKepala, GAMBAR.kepala ?? contoh('orang', 0)),
+    kepala?.diperbarui_pada ?? kepala?.updated_at ?? kepala?.id
+  )
+
+  const cadanganUtama = GAMBAR.kelas ?? GAMBAR.hero ?? ''
+  const rawGambarUtama = p?.gambar_utama ?? p?.gambar ?? p?.foto_utama ?? ''
+  const srcGambarUtama = denganCacheBust(
+    normalisasiPathMedia(rawGambarUtama, cadanganUtama),
+    p?.diperbarui_pada ?? p?.updated_at ?? p?.id ?? rawGambarUtama
+  )
+
   return (
     <>
       <PageHero
@@ -126,7 +166,8 @@ export default function Profil() {
             <div className="bingkai">
               <div className="potret">
                 <Gambar
-                  src={urlMedia(kepala?.foto, GAMBAR.kepala ?? contoh('orang', 0))}
+                  key={srcFotoKepala}
+                  src={srcFotoKepala}
                   cadangan={contoh('orang', 0)}
                   alt={kepala ? `Foto ${kepala.nama}` : 'Kepala sekolah'}
                   loading="eager"
@@ -190,8 +231,9 @@ export default function Profil() {
               <Reveal variant="kanan">
                 <div className="foto-profil">
                   <Gambar
-                    src={urlMedia(p.gambar_utama, GAMBAR.kelas)}
-                    cadangan={GAMBAR.kelas}
+                    key={srcGambarUtama}
+                    src={srcGambarUtama}
+                    cadangan={cadanganUtama}
                     alt={`Foto ${p.nama ?? 'profil sekolah'}`}
                   />
                 </div>
