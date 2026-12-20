@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
@@ -10,7 +8,6 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from konten import views
 
-SEED_GAMBAR_DIR = Path(settings.BASE_DIR) / "konten" / "seed" / "gambar"
 
 router = DefaultRouter()
 # publik
@@ -37,5 +34,4 @@ urlpatterns = [
 ]
 
 if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=SEED_GAMBAR_DIR)
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
