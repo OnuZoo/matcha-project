@@ -37,7 +37,7 @@ export default function BeritaDetail() {
             <div className="detail-foto">
               <Gambar src={data.gambar_sampul} cadangan={contoh('berita', 0)} loading="eager" />
             </div>
-            <div className="teks prosa">{data.isi}</div>
+            <div className="teks prosa isi-berita">{data.isi}</div>
             <Link to="/berita" className="tautan-balik">
               <Ikon nama="panah" ukuran={16} style={{ transform: 'scaleX(-1)' }} /> Semua berita
             </Link>

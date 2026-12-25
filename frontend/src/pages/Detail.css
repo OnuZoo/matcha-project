@@ -28,6 +28,10 @@
 .prosa.teks {
   white-space: pre-line;
 }
+.isi-berita {
+  text-align: justify;
+  hyphens: auto;
+}
 .meta {
   display: inline-flex;
   align-items: center;
