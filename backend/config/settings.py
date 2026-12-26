@@ -76,6 +76,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'corsheaders.middleware.CorsMiddleware',  # harus sebelum CommonMiddleware
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -158,6 +159,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'  # tujuan collectstatic (dipakai saat Doc
 # Gambar unggahan. Di produksi diganti object storage (Bagian D).
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+SERVE_MEDIA = DEBUG or os.environ.get("SERVE_MEDIA") == "True"
 
 
 # Django REST Framework
