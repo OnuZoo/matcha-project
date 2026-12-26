@@ -360,7 +360,7 @@ function TabPesan() {
 // ---------- Halaman Kelola ----------
 
 export default function Kelola() {
-  useTitle("Kelola");
+  useTitle("Kelola", "Dashboard pengurus untuk berita dan pesan masuk.");
   const navigate = useNavigate();
   const [tab, setTab] = useState("berita");
 
