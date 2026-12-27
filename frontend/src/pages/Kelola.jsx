@@ -170,7 +170,16 @@ function FormBerita({ awal, onSelesai, onBatal }) {
         <input
           type="file"
           accept="image/*"
-          onChange={(e) => setGambar(e.target.files[0] ?? null)}
+          onChange={(e) => {
+            const file = e.target.files[0] ?? null;
+            // Vercel menolak request di atas 4,5 MB.
+            const kebesaran = file && file.size > 4 * 1024 * 1024;
+            e.target.setCustomValidity(
+              kebesaran ? "Ukuran gambar maksimal 4 MB." : "",
+            );
+            e.target.reportValidity();
+            setGambar(kebesaran ? null : file);
+          }}
         />
         {galatField("gambar_sampul")}
       </label>

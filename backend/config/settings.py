@@ -118,6 +118,8 @@ DATABASES = {
     )
 }
 
+DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
@@ -160,6 +162,31 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'  # tujuan collectstatic (dipakai saat Doc
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 SERVE_MEDIA = DEBUG or os.environ.get("SERVE_MEDIA") == "True"
+
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+
+# S3_BUCKET diisi -> gambar disimpan di Supabase Storage. Kosong -> folder media/.
+if os.environ.get("S3_BUCKET"):
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": os.environ["S3_BUCKET"],
+            "endpoint_url": os.environ["S3_ENDPOINT_URL"],
+            "region_name": os.environ["S3_REGION"],
+            "access_key": os.environ["S3_ACCESS_KEY_ID"],
+            "secret_key": os.environ["S3_SECRET_ACCESS_KEY"],
+            # tanpa https://, mis. <ref>.supabase.co/storage/v1/object/public/<bucket>
+            "custom_domain": os.environ["S3_PUBLIC_DOMAIN"],
+            "addressing_style": "path",
+            "signature_version": "s3v4",
+            "querystring_auth": False,
+            "file_overwrite": False,
+            "default_acl": None,
+        },
+    }
 
 
 # Django REST Framework
