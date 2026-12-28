@@ -52,7 +52,7 @@ PROFIL = {
     "jam_layanan": "belum tersedia",
     "gambar_utama": "sekolah.jpg",
     "angka_penting": [  # tepat 3 item: (label, nilai)
-        ("Total Peserta Didik", "69 Siswa"),
+        ("Total Peserta Didik", "86 Siswa"),
         ("Prestasi (Jun–Des 2026)", "22 Capaian"),
         ("Terakreditasi", "B"),
     ],
