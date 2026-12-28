@@ -40,13 +40,13 @@ Disusun berdasarkan riwayat commit repositori.
 
 | Data | Sumber | Tanggal Diambil |
 |---|---|---|
-| Profil, sejarah, visi, dan misi | Belum | Belum |
-| Pengurus, guru, dan tenaga kependidikan | Belum | Belum |
-| Program, layanan, dan ekstrakurikuler | Belum | Belum |
-| Prasarana | Belum | Belum |
-| Berita, prestasi, dan agenda | Belum | Belum |
-| Foto | Belum | Belum |
-| Kontak sekolah dan tautan terkait | Belum | Belum |
+| Profil, sejarah, visi, dan misi | Triyono(Kepala Sekolah) | 13 Desember |
+| Pengurus, guru, dan tenaga kependidikan | Triyono(Kepala Sekolah) | 13 Desember |
+| Program, layanan, dan ekstrakurikuler | Triyono(Kepala Sekolah) | 13 Desember |
+| Prasarana | Triyono(Kepala Sekolah) | 13 Desember |
+| Berita, prestasi, dan agenda | Triyono(Kepala Sekolah) | 13 Desember |
+| Foto | Internet | 13 Desember |
+| Kontak sekolah dan tautan terkait | Triyono(Kepala Sekolah) | 13 Desember |
 | Logo Muhammadiyah (K. H. Siradj Dahlan, vektor oleh Hibensis, CC BY-SA 4.0) | Wikimedia Commons (`File:Muhammadiyah.svg`) | Belum |
 
 ---
